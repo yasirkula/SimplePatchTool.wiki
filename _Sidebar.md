@@ -8,3 +8,7 @@
 - [Applying Patches](Applying-Patches)
 - [Signing & Verifying Patches](Signing-&-Verifying-Patches)
   - [Generating RSA Key Pair](Generating-RSA-Key-Pair)
+
+**Extras**
+
+- [Checking For Maintenance](Checking-For-Maintenance)
