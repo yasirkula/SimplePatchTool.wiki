@@ -12,3 +12,6 @@
 **Extras**
 
 - [Glossary](Glossary)
+- [Creating Self Patcher Executable](Creating-Self-Patcher-Executable)
+- [Recommended Project Structure](Recommended-Project-Structure)
+- [Localization](Localization)
