@@ -15,4 +15,4 @@ Use the `Patcher generate_rsa_key_pair` command:
 
 **Example code:** [SimplePatchToolConsoleApp.Program.GenerateRSAKeyPair](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolConsoleApp/Program.cs)
 
-**NOTE:** After generating an RSA key pair, feel free to distribute the public key with your application in any way you want (e.g. you can copy&paste it to a string constant) because you'll using it to verify the xml files. But make sure to store the private key in a safe location and don't share it with unknown parties.
+**NOTE:** the public key is usually embedded into the application (e.g. it can be stored in a string constant) but the private key must be stored in a safe location. If private key is compromised, then we can no longer assume that the xml files are signed by a trusted party.
