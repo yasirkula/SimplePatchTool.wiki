@@ -40,6 +40,8 @@ Move the incremental patch files into the *RepairFiles* subdirectory and use its
 
 ## B. Automated Method
 
+**NOTE:** if your incremental patch files reside outside the *RepairFiles* subdirectory of the *PatchFiles* directory, you have to provide their `InfoURL`s (for *PATCH_CODE.info* files) and `DownloadURL`s (for *PATCH_CODE.patch* files) [manually](#a-manual-method).
+
 First, we'll have to generate a text file holding the download links of the patch files:
 
 ### Google Drive™
