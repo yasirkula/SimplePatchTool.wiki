@@ -12,8 +12,7 @@ SimplePatchTool uses an xml file called *VersionInfo.info* while checking for up
 2. upload the file to your Dropbox, then select the file and click *Share*
 3. click the *Create a link* button and copy the share link
 4. replace the `?dl=0` part at the end of the share link with `?dl=1`
-5. make sure that when you navigate to the updated share link (with `?dl=1`), it directly downloads the file
-6. use the updated share link as *versionInfoURL*
+5. use the updated share link (with `?dl=1`) as *versionInfoURL*
 
 ### C. Hosting VersionInfo on a custom server
 
