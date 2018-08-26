@@ -1,4 +1,4 @@
-### Via console app
+### Via the console app
 
 Use the `Patcher generate_rsa_key_pair` command:
 
