@@ -1,4 +1,4 @@
-## Via Console Application
+### Via console app
 
 Use the `Patcher generate_rsa_key_pair` command:
 
@@ -7,7 +7,7 @@ Use the `Patcher generate_rsa_key_pair` command:
 
 **Example:** `Patcher generate_rsa_key_pair -private="C:\Users\USERNAME\Desktop\RSA_private" -public="C:\Users\USERNAME\Desktop\RSA_public"`
 
-## Via Scripting API
+### Via Scripting API
 
 **Namespace:** SimplePatchToolSecurity
 
