@@ -1,6 +1,6 @@
 As an additional layer of security against man-in-the-middle attacks, you can sign your *VersionInfo* and/or *PatchInfo* files. Then, while patching your app, you can verify their signatures to make sure that they are genuine. This will ensure that the hashes and filesizes stored in these files are not tampered with; which, in turn, makes it possible to detect whether or not downloaded patch files are genuine.
 
-**Signing & verifying your patches is optional but is highly recommended**. To use the built-in functions to sign/verify your patches, you must first [generate an RSA key pair](../Generating-RSA-Key-Pair).
+**Signing & verifying your patches is optional but is highly recommended**. To use the built-in functions to sign/verify your patches, you must first [generate an RSA key pair](Generating-RSA-Key-Pair).
 
 ## A. Signing Patches
 
