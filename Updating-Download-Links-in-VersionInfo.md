@@ -63,7 +63,7 @@ You have to write a custom script for your server to automatically generate the 
 
 After you generate a text file holding the download links, it is time to update the download links in VersionInfo using this file:
 
-### Via the console app
+### [Via the console app](About-the-Console-App)
 
 Use the `Patcher update_links` command:
 
