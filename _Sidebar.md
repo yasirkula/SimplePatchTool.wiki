@@ -12,6 +12,7 @@
 **Extras**
 
 - [Glossary](Glossary)
+- [About the Console App](About-the-Console-App)
 - [Creating Self Patcher Executable](Creating-Self-Patcher-Executable)
 - [Recommended Project Structure](Recommended-Project-Structure)
 - [Localization](Localization)
