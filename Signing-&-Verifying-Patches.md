@@ -6,7 +6,7 @@ As an additional layer of security against man-in-the-middle attacks, you can si
 
 **IMPORTANT:** if you change the contents of an xml file after signing it, you have to sign it again. Otherwise, the signature will no longer be valid.
 
-### Via the console app
+### [Via the console app](About-the-Console-App)
 
 To sign the `VersionInfo.info` file or a `{version1}__{version2}.info` file (i.e. *PatchInfo* file), use the `Patcher sign_xml` command:
 
@@ -29,7 +29,7 @@ If you want, you can implement your own logic to sign/verify or even encrypt/dec
 
 ## B. Verifying Patches
 
-### Via the console app
+### [Via the console app](About-the-Console-App)
 
 To test whether or not an xml file is signed successfully, use the `Patcher verify_xml` command:
 
