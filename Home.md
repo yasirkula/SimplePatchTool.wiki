@@ -1,1 +1,8 @@
-Welcome to the SimplePatchTool wiki!
+This wiki is under construction!
+
+               O
+       /~~~|#|]|=\|---\__
+     |-=_____________  |\\ , 
+    I|_/,-.-.-.-.-,-.\_|='(  
+       ( o )( o )( o )     \
+        `-'-'-'-'-`-'
