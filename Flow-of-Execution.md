@@ -1,0 +1,26 @@
+SimplePatchTool follows these steps while patching applications:
+
+- download VersionInfo from the server
+- if VersionInfo is encrypted/signed, decrypt/verify it (optional)
+- check if servers are currently under maintenance (optional)
+- compare hashes and sizes of the local files with VersionInfo to see if all files are up-to-date
+- check if we need admin permissions to update the local files
+- (*self patching*) check if user had previously terminated a running self patcher before it was finished and if so, rerun the self patcher
+- determine the cheapest patch type
+- check if there is enough free disk space
+- (*incremental patching*) for each incremental patch to apply:
+  - verify that PatchInfo for that incremental patch exists on the server (optional)
+  - verify that diff files for this patch exist on the server and match the signature provided in VersionInfo (optional)
+  - download the PatchInfo
+  - if PatchInfo is encrypted/signed, decrypt/verify it (optional)
+  - download the diff files as a compressed tar archive and decompress/extract it
+  - apply diffs to local files
+  - if there are any renamed files/folders in this patch, rename them (experimental, not documented yet)
+- (*repair patching*) for each changed file in the version:
+  - verify that the newest version of the file exists on the server and matches the signature provided in VersionInfo (optional)
+  - download the file from the server and decompress it
+  - replace local file with the decompressed file
+- check if local files are now up-to-date. If somehow some files are still not up-to-date, try executing a repair patch
+- delete any obsolete local files
+- (*self patching*) create a *txt* file that holds basic commands for the self patcher to execute (like moving/deleting files)
+- (*self patching*) terminate the app and run the self patcher executable
