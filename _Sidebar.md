@@ -3,6 +3,7 @@
 - [Homepage](./)
 - [Creating Patches](Creating-Patches)
   - [Before Creating Your First Patch](Before-Creating-Your-First-Patch)
+  - [Ignoring Paths in Patches](Ignoring-Paths-in-Patches)
   - [Hosting Patch Files](Hosting-Patch-Files)
   - [Updating Download Links in VersionInfo](Updating-Download-Links-in-VersionInfo)
 - [Applying Patches](Applying-Patches)
