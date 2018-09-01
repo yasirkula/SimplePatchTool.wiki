@@ -89,7 +89,7 @@ Use the `Patcher update_links` command:
 
 ### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
 
-Open **Window-Simple Patch Tool** window and switch to the **Update** tab:
+Open **Window-Simple Patch Tool** window and switch to the **UPDATE** tab:
 
 ![unity-update-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-update.png)
 
