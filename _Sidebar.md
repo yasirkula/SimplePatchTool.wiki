@@ -1,5 +1,6 @@
 **Contents**
 
+- [Homepage](./)
 - [Creating Patches](Creating-Patches)
   - [Before Creating Your First Patch](Before-Creating-Your-First-Patch)
   - [Hosting Patch Files](Hosting-Patch-Files)
