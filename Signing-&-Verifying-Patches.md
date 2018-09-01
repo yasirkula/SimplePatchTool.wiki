@@ -23,6 +23,14 @@ To sign the `VersionInfo.info` file or a `{version1}__{version2}.info` file (i.e
 
 **Example code:** [SimplePatchToolConsoleApp.Program.SignXML](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolConsoleApp/Program.cs)
 
+### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+
+Open **Window-Simple Patch Tool** window and switch to the **SECURITY** tab:
+
+![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-security.png)
+
+Fill in the *XML file* and *Private RSA Key* parameters (they correspond to the *xml* and *key* arguments mentioned in the [console app section](#via-the-console-app)) and click the **Sign XML** button.
+
 ### Via a custom function
 
 If you want, you can implement your own logic to sign/verify or even encrypt/decrypt the patch files. SimplePatchTool doesn't need to know how you sign or encrypt these files, so feel free to use any code/application for this job.
@@ -47,6 +55,14 @@ To test whether or not an xml file is signed successfully, use the `Patcher veri
 `static bool XMLSigner.VerifyXMLContents( string xml, string rsaPublicKey )`: verifies the signature of a raw xml string with the provided public RSA key (in raw string format). To verify *VersionInfo* and/or *PatchInfo* files while actually patching your app, you have to introduce this function to SimplePatchTool (see *UseVersionInfoVerifier* and *UsePatchInfoVerifier* functions [here](Applying-Patches))
 
 **Example code:** [SimplePatchToolConsoleApp.Program.VerifyXML](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolConsoleApp/Program.cs)
+
+### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+
+Open **Window-Simple Patch Tool** window and switch to the **SECURITY** tab:
+
+![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-security.png)
+
+Fill in the *XML file* and *Public RSA Key* parameters (they correspond to the *xml* and *key* arguments mentioned in the [console app section](#via-the-console-app-1)) and click the **Verify XML** button.
 
 ### Via a custom function
 
