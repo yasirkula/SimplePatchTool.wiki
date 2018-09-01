@@ -11,7 +11,7 @@ Use the `Patcher create` command. It takes the following arguments:
 - **name:** a unique name for your SimplePatchTool project. This name is used in several key locations, so give it a meaningful name with low collision chance and try not to change it after releasing the first version of your app. Name can only contain English letters and numbers
 - **version:** version code of the latest version of your app, e.g. `1.0`, `0.4.11.3` and so on
 - **prevRoot:** (*optional*) path of the previous version of your application. Providing a *prevRoot* will create an incremental patch. If this is the first release of your app, don't use this argument
-- **ignoredPaths:** (*optional*) path of a text file that stores paths of files/directories relative to the root path that SimplePatchTool should ignore. These files/directories are not included in the patch but they are also not counted as obsolete files, so they are not deleted while patching the app. Ignored paths are evaluated as regular expressions: currently only **\*** (zero or more characters) and **?** (zero or one character) special characters are supported. *ignoredPaths* file should store one ignored path per line
+- **ignoredPaths:** (*optional*) path of a text file that stores paths of files/directories relative to the root path that [SimplePatchTool should ignore](Ignoring-Paths-in-Patches). One ignored path per line
 - **dontCreateRepairPatch:** (*optional*)(**_flag_**) as the name suggests, instructs SimplePatchTool to not generate a repair patch. Might be useful when e.g. you have created a patch from version 1.2 to 1.3 and now you want to create only an incremental patch that patches directly from version 1.1 to 1.3 (and not wait for SimplePatchTool to regenerate the same repair files)
 - **silent:** (*optional*)(**_flag_**) progress will not be logged to the console
 
@@ -25,9 +25,9 @@ Use the `Patcher create` command. It takes the following arguments:
 
 `PatchCreator LoadIgnoredPathsFromFile( string pathToIgnoredPathsList )`: corresponds to the *ignoredPaths* argument mentioned in the [console app section](#via-the-console-app)
 
-`PatchCreator AddIgnoredPath( string ignoredPath )`: PatchCreator ignores the specified path
+`PatchCreator AddIgnoredPath( string ignoredPath )`: PatchCreator [ignores](Ignoring-Paths-in-Patches) the specified path
 
-`PatchCreator AddIgnoredPaths( IEnumerable<string> ignoredPaths )`: PatchCreator ignores the specified paths
+`PatchCreator AddIgnoredPaths( IEnumerable<string> ignoredPaths )`: PatchCreator [ignores](Ignoring-Paths-in-Patches) the specified paths
 
 `PatchCreator CreateRepairPatch( bool value )`: sets whether or not a repair patch should be generated
 
