@@ -47,6 +47,16 @@ Use the `Patcher create` command. It takes the following arguments:
 
 **Example code:** [SimplePatchToolConsoleApp.Program.CreatePatch](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolConsoleApp/Program.cs)
 
+### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+
+Open **Window-Simple Patch Tool** window and switch to the **CREATE** tab:
+
+![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-create.png)
+
+These parameters correspond to the *root*, *prevRoot*, *out*, *ignoredPaths*, *name* and *version* arguments mentioned in the [console app section](#via-the-console-app). The *Ignore output_log.txt* parameter adds *output_log.txt* (which Unity automatically generates and outputs its logs to) to the ignored paths list of the patch.
+
+Clicking the **Create Patch** button starts generating the patch asynchronously, whereas the **Generate Console Command** button outputs a console command that can be used to generate the patch [via the console app](#via-the-console-app).
+
 ## After Creating a New Patch
 
 When a patch is created, all the download links in the generated *VersionInfo.info* file will be blank and it will have only one `<IncrementalPatch>` in it (or zero, if it is your first patch or you chose not to create an incremental patch). To address these issues, follow these steps:
