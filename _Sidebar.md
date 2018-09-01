@@ -18,3 +18,4 @@
 - [Creating Self Patcher Executable](Creating-Self-Patcher-Executable)
 - [Recommended Project Structure](Recommended-Project-Structure)
 - [Localization](Localization)
+- [Scripting API Utilities](Scripting-API-Utilities)
