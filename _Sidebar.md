@@ -5,7 +5,9 @@
   - [Hosting Patch Files](Hosting-Patch-Files)
   - [Updating Download Links in VersionInfo](Updating-Download-Links-in-VersionInfo)
 - [Applying Patches](Applying-Patches)
+  - [Flow of Execution](Flow-of-Execution)
   - [Checking For Maintenance](Checking-For-Maintenance)
+  - [Verifying Files on Server](Verifying-Files-on-Server)
 - [Signing & Verifying Patches](Signing-&-Verifying-Patches)
   - [Generating RSA Key Pair](Generating-RSA-Key-Pair)
 
