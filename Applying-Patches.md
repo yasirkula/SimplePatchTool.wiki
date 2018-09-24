@@ -15,7 +15,7 @@ Currently, it is not possible to test self patching from the console app.
 
 **Example:** `Patcher apply -root="C:\App v1.1" -versionURL="https://www.myserver.com/PatchFiles/VersionInfo.info"`
 
-To check for updates only, use the `Patcher check_updates` command. In addition to *root*, *versionURL*, *silent* and *versionInfoKey* arguments mentioned above, it has the following argument:
+To check for updates only, use the `Patcher check_updates` command. In addition to *root*, *versionURL*, *silent* and *versionInfoKey* arguments mentioned above, it can take the following argument:
 
 - **checkVersionOnly:** (*optional*)(**_flag_**) when enabled, version number of the application is compared against the VersionInfo to see if there is an update. Otherwise, hashes and sizes of the files in the application directory are compared against VersionInfo (i.e. integrity check)
 
