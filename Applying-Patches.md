@@ -2,7 +2,7 @@
 
 Use the `Patcher apply` command:
 
-- **root:** path of an older version of your application that is to be updated
+- **root:** root path of the application that is to be updated
 - **versionURL:** url of the VersionInfo
 - **dontUseIncrementalPatch:** (*optional*)(**_flag_**) SimplePatchTool will not apply incremental patches
 - **dontUseRepair:** (*optional*)(**_flag_**) SimplePatchTool will not apply repair patch
