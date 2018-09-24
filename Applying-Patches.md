@@ -13,7 +13,13 @@ Use the `Patcher apply` command:
 
 Currently, it is not possible to test self patching from the console app.
 
-**Example:** `Patcher apply -root="C:\App v1.1" -versionURL="file://C:\Users\USERNAME\Desktop\PatchFiles\VersionInfo.info"`
+**Example:** `Patcher apply -root="C:\App v1.1" -versionURL="https://www.myserver.com/PatchFiles/VersionInfo.info"`
+
+To check for updates only, use the `Patcher check_updates` command. In addition to *root*, *versionURL*, *silent* and *versionInfoKey* arguments mentioned above, it has the following argument:
+
+- **checkVersionOnly:** (*optional*)(**_flag_**) when enabled, version number of the application is compared against the VersionInfo to see if there is an update. Otherwise, hashes and sizes of the files in the application directory are compared against VersionInfo (i.e. integrity check)
+
+**Example:** `Patcher check_updates -root="C:\App v1.1" -versionURL="https://www.myserver.com/PatchFiles/VersionInfo.info"`
 
 ### Via Scripting API
 
@@ -78,6 +84,6 @@ patcher.UseVersionInfoVerifier( ( ref string xml ) => XMLSigner.VerifyXMLContent
 
 `bool ApplySelfPatch( string selfPatcherExecutable, string postSelfPatchExecutable = null )`: terminates the app and runs the self patcher. You must pass the path of the self patcher executable to the **selfPatcherExecutable** parameter. If you'd like to launch an executable after self patcher executes successfully (e.g. to restart the app after self patching is complete), pass the path of that executable to the **postSelfPatchExecutable** parameter. This function should only be called if *Operation* is *SelfPatching* and *Result* is *Success*. Returns *false*, if something goes wrong
 
-**Example code:** [SimplePatchToolConsoleApp.Program.ApplyPatch](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolConsoleApp/Program.cs)
+**Example code:** [SimplePatchToolConsoleApp.Program.CheckForUpdates](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolConsoleApp/Program.cs) and [SimplePatchToolConsoleApp.Program.ApplyPatch](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolConsoleApp/Program.cs)
 
 **NOTE:** it is possible for an application to self patch itself, which eliminates the need for a launcher; but it is not recommended for large applications because if user terminates the self patcher before it updates all the files in the application directory (which may take some time for large applications), then the application may become corrupt.
