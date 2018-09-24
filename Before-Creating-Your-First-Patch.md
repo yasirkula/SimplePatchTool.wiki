@@ -1,4 +1,4 @@
-SimplePatchTool uses an xml file called *VersionInfo.info* while checking for updates or applying patches. Obviously, your app needs to know where this file is hosted/will be hosted. For this reason, you should first upload a dummy VersionInfo to where you'd like to host the real VersionInfo at and pass its download url to SimplePatchTool (*versionInfoURL* parameter) in your code:
+SimplePatchTool uses an xml file called *VersionInfo.info* while checking for updates or applying patches. Obviously, your app needs to know where this file is hosted/will be hosted. For this reason, you should first upload a dummy VersionInfo to where you'd like to host the real VersionInfo at:
 
 ### A. Hosting VersionInfo on Google Drive™
 
@@ -19,3 +19,5 @@ SimplePatchTool uses an xml file called *VersionInfo.info* while checking for up
 1. create an empty text file called *VersionInfo.info* on your computer
 2. upload the file to the server and make it public
 3. use the download link of the file as *versionInfoURL*
+
+After uploading a dummy VersionInfo.info file to the server of your choice, you should [integrate SimplePatchTool to your project to check for updates and apply patches](Applying-Patches#via-scripting-api). While doing so, pass the url of the VersionInfo.info file to the *versionInfoURL* parameter of SimplePatchTool's constructor. After implementing the patcher logic to your app, you are ready to [create your first patch](Creating-Patches)!
