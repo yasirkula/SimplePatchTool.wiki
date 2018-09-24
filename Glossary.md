@@ -6,5 +6,5 @@
 - **Self patching:** when enabled, patcher does not modify the files in the *application directory* but rather apply the patches to the *cache directory*. After all patches are applied there, application terminates itself and launches the *self patcher*. Self patching is the way to go when e.g. you want the launcher to patch itself, because apps can't patch themselves in conventional ways while they are still running
 - **Self patcher:** a tiny executable that is responsible for moving the self-patched files from the *cache directory* to the *application directory* and deleting any *obsolete files* afterwards
 - **Obsolete file:** files in the *application directory* that are not part of the up-to-date version of the app. These files are deleted after the application is patched
-- **VersionInfo:** an *xml* file that holds all the necessary information to update an app: hash, file size and download url of each file in the version and the download url of each incremental patch
+- **VersionInfo:** an *xml* file that holds all the necessary information to update an app: hash, file size and download url of each file in the version and brief information about each incremental patch
 - **PatchInfo:** an *xml* file that holds detailed information about an incremental patch. Before applying an incremental patch, SimplePatchTool fetches the corresponding PatchInfo
