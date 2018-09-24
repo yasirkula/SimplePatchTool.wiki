@@ -1,5 +1,3 @@
-**NOTE:** you need to [upload the patch files to a server](Hosting-Patch-Files) and [update the download links in VersionInfo](Updating-Download-Links-in-VersionInfo) before starting to apply patches.
-
 ### [Via the console app](About-the-Console-App)
 
 Use the `Patcher apply` command:
