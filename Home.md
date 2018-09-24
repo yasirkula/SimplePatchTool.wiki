@@ -1,6 +1,6 @@
 Welcome to SimplePatchTool's wiki! You are recommended to take a look at the [Glossary](Glossary) before navigating around.
 
-## How It Works
+## Usage
 
 Here's a typical scenario of using SimplePatchTool in your projects:
 
