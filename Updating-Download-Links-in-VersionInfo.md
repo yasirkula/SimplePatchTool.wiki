@@ -77,6 +77,8 @@ Use the `Patcher update_links` command:
 
 `bool UpdateDownloadLinks( string downloadLinksPath )`: updates the download links of the files inside VersionInfo using the text file located at **downloadLinksPath**. Returns *false*, if *downloadLinksPath* doesn't point to an existing text file
 
+`bool UpdateDownloadLinks( Dictionary<string, string> downloadLinks )`: updates the download links of the files inside VersionInfo using **downloadLinks** dictionary (its key-value pairs should take value `{File relative path} {File download url}`). Currently, this function always returns *true*
+
 `VersionInfo VersionInfo { get; }`: returns the VersionInfo that this PatchUpdater is modifying. Feel free to make any changes to this VersionInfo object
 
 `void SaveChanges()`: updates the *VersionInfo.info* file. Call this function after executing the *UpdateDownloadLinks* function or changing the properties of *VersionInfo*
