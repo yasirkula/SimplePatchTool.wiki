@@ -7,7 +7,7 @@ Here's a typical scenario of using SimplePatchTool in your projects:
 1. [integrate SimplePatchTool to your project](Before-Creating-Your-First-Patch)
 2. [create your first patch and push it to the server of your choice](Creating-Patches)
 3. [whenever you update the app, create another patch and push it to the server](Creating-Patches)
-4. each time you push a new patch to the server, your clients will automatically fetch the update from the server and keep themselves up-to-date ([if you've integrated SimplePatchTool properly](Applying-Patches#via-scripting-api))
+4. each time you push a new patch to the server, your clients will automatically fetch it and keep themselves up-to-date ([if you've integrated SimplePatchTool properly](Applying-Patches#via-scripting-api))
 
 ## Project Structure
 
