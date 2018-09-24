@@ -34,10 +34,6 @@ If possible, use a BaseDownloadURL for the repair files. You can handle incremen
 
 If BaseDownloadURL is not an option for your server, for each patch file, make sure that the file is public and paste its url to VersionInfo.
 
-### Local File System *(For Testing Purposes)*
-
-Move the incremental patch files into the *RepairFiles* subdirectory and use its path as BaseDownloadURL (e.g. `<BaseDownloadURL>file://C:\Users\USERNAME\Desktop\PatchFiles\RepairFiles\</BaseDownloadURL>`).
-
 ## B. Automated Method
 
 **NOTE:** if your incremental patch files reside outside the *RepairFiles* subdirectory of the *PatchFiles* directory, you have to provide their `InfoURL`s (for *PATCH_CODE.info* files) and `DownloadURL`s (for *PATCH_CODE.patch* files) [manually](#a-manual-method).
