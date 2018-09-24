@@ -20,4 +20,4 @@ SimplePatchTool uses an xml file called *VersionInfo.info* while checking for up
 2. upload the file to the server and make it public
 3. use the download link of the file as *versionInfoURL*
 
-After uploading a dummy VersionInfo.info file to the server of your choice, you should [integrate SimplePatchTool to your project to check for updates and apply patches](Applying-Patches#via-scripting-api). While doing so, pass the url of the VersionInfo.info file to the *versionInfoURL* parameter of SimplePatchTool's constructor. After implementing the patcher logic to your app, you are ready to [create your first patch](Creating-Patches)!
+After uploading a dummy VersionInfo.info file to the server of your choice, you should [integrate SimplePatchTool to your project to check for updates and apply patches](Applying-Patches#via-scripting-api). While doing so, pass VersionInfo.info's url to the *versionInfoURL* parameter of SimplePatchTool's constructor. After implementing the patcher logic to your app, you are ready to [create your first patch](Creating-Patches)!
