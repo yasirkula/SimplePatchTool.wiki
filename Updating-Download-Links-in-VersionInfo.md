@@ -1,14 +1,22 @@
 With SimplePatchTool, you have two options for download links inside *VersionInfo.info*:
 
-- enter a `<BaseDownloadURL>` (e.g. `http://myserver.com/dl?`) and when SimplePatchTool attempts to download e.g. *MyDir/file.bin*, it will be downloaded from `http://myserver.com/dl?MyDir/file.bin.lzdat`. In other words, relative path of the file will be appended to the BaseDownloadURL to form a download url. This approach also works for *PatchInfo* files, so e.g. *1_0__1_1.info* will be downloaded from `http://myserver.com/dl?1_0__1_1.info`
-- enter custom `InfoURL`s and `DownloadURL`s for the *IncrementalPatch*'es and custom `<DownloadURL>`s for the *VersionItem*'s (repair files). If you want, you can provide custom download urls for only a selection of files, and the rest will be downloaded from the BaseDownloadURL
+# Using BaseDownloadURL
 
-Some servers may not be suitable for BaseDownloadURL, e.g. Google Drive™ and Dropbox™ use unique ids in download links. In those cases, you have to provide a DownloadURL/InfoURL for each file. There are two ways to do so:
+If you provide a `<BaseDownloadURL>` (e.g. `<BaseDownloadURL>http://myserver.com/dl?</BaseDownloadURL>`), SimplePatchTool will automatically construct download urls by appending the downloaded file's relative path to the BaseDownloadURL as following:
+
+- repair patch files: e.g. *MyDir/file.bin* will be downloaded from `http://myserver.com/dl?RepairPatch/MyDir/file.bin.lzdat`
+- incremental patch files: e.g. *1_0__1_1.patch* will be downloaded from `http://myserver.com/dl?IncrementalPatch/1_0__1_1.patch` and *1_0__1_1.info* will be downloaded from `http://myserver.com/dl?IncrementalPatch/1_0__1_1.info`
+
+**NOTE:** names of the *RepairPatch* and *IncrementalPatch* directories are defined inside the [PatchParameters](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Utilities/PatchParameters.cs) class.
+
+# Providing Custom Download URLs
+
+Some servers may not be suitable for BaseDownloadURL, e.g. Google Drive™ and Dropbox™ use unique ids in their download links. Or, you may want to use custom download urls for some files (rest of the files will be downloaded from BaseDownloadURL). In those cases, you have to provide a *DownloadURL* for repair patch files, *InfoURL* for PatchInfo files (*PATCH_CODE.info*) and *DownloadURL* for incremental patch files (*PATCH_CODE.patch*) that won't be using BaseDownloadURL. There are two ways to do so:
 
 - **Manual:** you basically fetch the download link of each file manually and paste it to VersionInfo by hand. With this method, you must handle the [escaped XML characters](https://stackoverflow.com/a/1091953/2373034) correctly in the download links (e.g. `https://myserver.com/fileUrl&export=download` becomes `https://myserver.com/fileUrl&amp;export=download`)
-- **Automated:** a text file that holds the download links of the patch files in `{File relative path} {File download url}` format (one line per patch file) is used to automatically update the download links. With this method, the main challenge is to generate the text file holding the download links
+- **Automated:** a text file that holds the download links of the patch files in `{File relative path} {File download url}` format (one file per line) is used to automatically update the download links. With this method, the main challenge is to generate the text file holding the download links. Please note that it's optional to enter "*RepairPatch/*" or "*IncrementalPatch/*" to the "*File relative path*"
 
-In either way, the steps to update the download links depend on where you've hosted the patch files. This tutorial assumes that patch files (*VersionInfo.info*, any incremental patches and the *RepairFiles* directory) are stored in a directory called *PatchFiles*.
+In either way, the steps to update the download links depend on where you've hosted the patch files. This tutorial assumes that the patch files (*RepairPatch* and *IncrementalPatch* directories) are stored in a directory called *PatchFilesServer* on your server.
 
 ## A. Manual Method
 
@@ -27,29 +35,22 @@ For each patch file:
 
 ### Custom Server
 
-If possible, use a BaseDownloadURL for the repair files. You can handle incremental patch files in one of two ways:
-
-- move them into the *RepairFiles* subdirectory of the *PatchFiles* directory and then they will be downloaded via BaseDownloadURL, as well
-- fill the `InfoURL`s (for *PATCH_CODE.info* files) and the `DownloadURL`s (for *PATCH_CODE.patch* files) inside VersionInfo manually
-
-If BaseDownloadURL is not an option for your server, for each patch file, make sure that the file is public and paste its url to VersionInfo.
+If BaseDownloadURL is not an option for your server, for each patch file, make sure that the file is public and paste its download url to VersionInfo.
 
 ## B. Automated Method
-
-**NOTE:** if your incremental patch files reside outside the *RepairFiles* subdirectory of the *PatchFiles* directory, you have to provide their `InfoURL`s (for *PATCH_CODE.info* files) and `DownloadURL`s (for *PATCH_CODE.patch* files) [manually](#a-manual-method).
 
 First, we'll have to generate a text file holding the download links of the patch files:
 
 ### Google Drive™
 
 1. add [Download Link Generator for Drive™](https://github.com/yasirkula/DownloadLinkGeneratorForGoogleDrive) to your Drive
-2. right click the *RepairFiles* subdirectory of the *PatchFiles* directory on Drive and select **Open with-Download Link Generator**
+2. right click the *PatchFilesServer* directory on Drive and select **Open with-Download Link Generator**
 3. after it says "*Status: finished*", copy the output and paste it inside an empty text file on your computer
 
 ### Dropbox™
 
 1. authenticate [Download Link Generator for Dropbox™](https://yasirkula.net/dropbox/downloadlinkgenerator/)
-2. enter the path of the *RepairFiles* subdirectory of the *PatchFiles* directory to the "*Path to file/folder:*" field (e.g. if *PatchFiles* directory resides at the root of your Dropbox, enter *PatchFiles/RepairFiles/*)
+2. enter the path of the *PatchFilesServer* directory to the "*Path to file/folder:*" field (e.g. if *PatchFilesServer* resides at the root of your Dropbox, simply enter *PatchFilesServer/* )
 3. enable the "*Automatically share unshared file(s) publicly*" option and click *Go!*
 4. after it says "*Status: finished*", copy the output and paste it inside an empty text file on your computer
 
