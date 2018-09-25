@@ -2,8 +2,6 @@ Welcome to SimplePatchTool's wiki! You are recommended to take a look at the [Gl
 
 ## Usage
 
-Here's a typical scenario of using SimplePatchTool in your projects:
-
 1. [integrate SimplePatchTool to your project](Before-Creating-Your-First-Patch)
 2. [create your first patch and push it to the server of your choice](Creating-Patches)
 3. [whenever you update the app, create another patch and push it to the server](Creating-Patches)
