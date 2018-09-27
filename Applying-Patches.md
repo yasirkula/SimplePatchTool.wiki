@@ -5,7 +5,7 @@ Use the `Patcher apply` command:
 - **root:** root path of the application that is to be updated
 - **versionURL:** url of the VersionInfo
 - **dontUseIncrementalPatch:** (*optional*)(**_flag_**) SimplePatchTool will not apply incremental patches
-- **dontUseRepair:** (*optional*)(**_flag_**) SimplePatchTool will not apply repair patch
+- **dontUseRepairPatch:** (*optional*)(**_flag_**) SimplePatchTool will not apply repair patch
 - **verifyFiles:** (*optional*)(**_flag_**) files on the server [will be verified](Verifying-Files-on-Server)
 - **silent:** (*optional*)(**_flag_**) progress will not be logged to console
 - **versionInfoKey:** (*optional*) path of the **public** RSA key that will be used to [verify the VersionInfo](Signing-&-Verifying-Patches#via-scripting-api-1)
