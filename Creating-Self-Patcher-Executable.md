@@ -2,4 +2,4 @@ If you'd like to use the console-based self patcher that is provided with this l
 
 To create your own self patcher, you should first examine [SimplePatchToolSelfPatcher.Program](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolSelfPatcher/Program.cs) and understand how it works. I myself believe that a self patcher with a simple progress bar and a text that advises user against closing the self patcher would be more user friendly than a console app.
 
-**NOTE:** if possible, sign your self patcher executable with a certificate from a trusted CA to avoid common security/antivirus issues on the clients' devices.
+**NOTE:** if possible, sign your self patcher executable with a certificate from a trusted CA to avoid common security/antivirus issues on clients' devices.
