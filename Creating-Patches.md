@@ -53,7 +53,7 @@ Open **Window-Simple Patch Tool** window and switch to the **CREATE** tab:
 
 ![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-create.png)
 
-These parameters correspond to the *root*, *prevRoot*, *out*, *ignoredPaths*, *name* and *version* arguments mentioned in the [console app section](#via-the-console-app). The *Ignore output_log.txt* parameter adds *output_log.txt* (which Unity automatically generates and outputs its logs to) to the ignored paths list of the patch.
+These parameters correspond to the *root*, *prevRoot*, *out*, *name* and *version* arguments mentioned in the [console app section](#via-the-console-app). Instead of providing the ignored paths via a text file, you should enter them directly to the *Ignored paths* field. By default, `*output_log.txt` is ignored, which is the log file that Unity automatically generates.
 
 Clicking the **Create Patch** button starts generating the patch asynchronously, whereas the **Generate Console Command** button outputs a console command that can be used to generate the patch [via the console app](#via-the-console-app).
 
