@@ -92,4 +92,4 @@ Open **Window-Simple Patch Tool** window and switch to the **UPDATE** tab:
 
 ![unity-update-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-update.png)
 
-These parameters correspond to the *versionInfoPath* and *linksPath* arguments mentioned in the [console app section](#via-the-console-app).
+These parameters correspond to the *versionInfoPath* and *linksPath* arguments mentioned in the [console app section](#via-the-console-app). If you want, you can copy&paste the download links directly to the specified text field so that you won't have to create a text file for the links (in this case, simply leave *Download links holder* blank).
