@@ -27,9 +27,9 @@ To check for updates only, use the `Patcher check_updates` command. In addition 
 
 `public SimplePatchTool( string rootPath, string versionInfoURL )`: creates a new SimplePatchTool instance. Its parameters correspond to the *root* and *versionURL* arguments mentioned in the [console app section](#via-the-console-app)
 
-`SimplePatchTool UseIncrementalPatch( bool canIncrementalPatch )`: sets whether or not incremental patches can be used to patch the application
+`SimplePatchTool UseRepairPatch( bool canRepairPatch )`: sets whether or not repair patch can be used to patch the application
 
-`SimplePatchTool UseRepair( bool canRepair )`: sets whether or not repair patch can be used to patch the application
+`SimplePatchTool UseIncrementalPatch( bool canIncrementalPatch )`: sets whether or not incremental patches can be used to patch the application
 
 `SimplePatchTool VerifyFilesOnServer( bool verifyFiles )`: if *verifyFiles* is set to *true*, files on the server [will be verified](Verifying-Files-on-Server)
 
