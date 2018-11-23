@@ -41,7 +41,3 @@ With SimplePatchTool, you can host your patch files virtually anywhere you want 
 2. upload the *PatchFiles/RepairPatch* directory (if exists) into the *PatchFilesServer* directory
 3. upload the contents of the *PatchFiles/IncrementalPatch* directory (if exists) into the *PatchFilesServer/IncrementalPatch* directory. If *PatchFilesServer/IncrementalPatch* directory does not exist, create it manually
 4. make sure that *PatchFilesServer* and its contents (recursive) are public
-
-## D. Testing on Local File System
-
-After creating a patch, you can test it via the [console app](Applying-Patches#via-the-console-app) without having to upload the files to a server first. To do this, simply assign the *PatchFiles* directory to *VersionInfo.info*'s *BaseDownloadURL*: `<BaseDownloadURL>file://C:\Users\USERNAME\Desktop\PatchFiles\</BaseDownloadURL>` (notice how the path ends with a path separator char). Then, use `file://C:\Users\USERNAME\Desktop\PatchFiles\VersionInfo.info` as the *versionURL* while applying the patch via the console app.
