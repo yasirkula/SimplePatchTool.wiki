@@ -1,9 +1,11 @@
 **Namespace:** SimplePatchToolCore
 
+`static VersionCode PatchUtils.GetVersion( string rootPath, string projectName )`: returns the current version of an app residing in *rootPath*. Here, *projectName* should match the *Name* element of the app's VersionInfo
+
 `static bool PatchUtils.CheckWriteAccessToFolder( string path )`: returns whether or not we have permission to write to the specified folder. SimplePatchTool automatically calls this function before downloading any patch files
 
 `static string PatchUtils.GetCurrentExecutablePath()`: returns the path of the currently running executable (the application itself). Can be used to get the absolute path of the application directory or its value can be passed to the *postSelfPatchExecutable* parameter of the *SimplePatchTool.ApplySelfPatch* function to restart the app after self patching finishes
 
 `static int PatchUtils.GetNumberOfRunningProcesses( string executablePath )`: returns the number of running instances of the specified executable. Can be used to check e.g. if another instance of this app is running or if the app/launcher that is to be updated is currently running. Before applying a patch, you should make sure that this is the only running instance of this app and any executables in the application directory are not running
 
-In addition to these functions, there are some static variables and constants in the **PatchParameters** class that can be used to customize the default behaviour of SimplePatchTool. For example, hashes of files that are larger than **PatchParameters.FileHashCheckSizeLimit** are not calculated while checking whether or not they are genuine.
+In addition to these functions, there are some static variables and constants in the [PatchParameters](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Utilities/PatchParameters.cs) class that can be used to customize the default behaviour of SimplePatchTool. For example, hashes of files that are larger than **PatchParameters.FileHashCheckSizeLimit** are not calculated while checking whether or not they are genuine.
