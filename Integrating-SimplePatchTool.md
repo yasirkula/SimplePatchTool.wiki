@@ -1,31 +1,9 @@
-### [Via the console app](About-the-Console-App)
+To add patching support to your apps, you can create an instance of **SimplePatchTool** (*SimplePatchToolCore* namespace), configure it and then execute it. SimplePatchTool runs in a separate thread in the background, so you will probably want to fetch its progress from time to time to update your UI accordingly.
 
-Use the `Patcher apply` command:
+`public SimplePatchTool( string rootPath, string versionInfoURL )`: creates a new SimplePatchTool instance
 
-- **root:** root path of the application that is to be updated
-- **versionURL:** url of the VersionInfo
-- **dontUseIncrementalPatch:** (*optional*)(**_flag_**) SimplePatchTool will not apply incremental patches
-- **dontUseRepairPatch:** (*optional*)(**_flag_**) SimplePatchTool will not apply repair patch
-- **verifyFiles:** (*optional*)(**_flag_**) files on the server [will be verified](Verifying-Files-on-Server)
-- **silent:** (*optional*)(**_flag_**) progress will not be logged to console
-- **versionInfoKey:** (*optional*) path of the **public** RSA key that will be used to [verify the VersionInfo](Signing-&-Verifying-Patches#via-scripting-api-1)
-- **patchInfoKey:** (*optional*) path of the **public** RSA key that will be used to [verify PatchInfo's](Signing-&-Verifying-Patches#via-scripting-api-1)
-
-Currently, it is not possible to test self patching from the console app.
-
-**Example:** `Patcher apply -root="C:\App v1.1" -versionURL="https://www.myserver.com/PatchFiles/VersionInfo.info"`
-
-To check for updates only, use the `Patcher check_updates` command. In addition to *root*, *versionURL*, *silent* and *versionInfoKey* arguments mentioned above, it can take the following argument:
-
-- **checkVersionOnly:** (*optional*)(**_flag_**) when enabled, version number of the application is compared against the VersionInfo to see if there is an update. Otherwise, hashes and sizes of the files in the application directory are compared against VersionInfo (i.e. integrity check)
-
-**Example:** `Patcher check_updates -root="C:\App v1.1" -versionURL="https://www.myserver.com/PatchFiles/VersionInfo.info"`
-
-### Via Scripting API
-
-**Namespace:** SimplePatchToolCore
-
-`public SimplePatchTool( string rootPath, string versionInfoURL )`: creates a new SimplePatchTool instance. Its parameters correspond to the *root* and *versionURL* arguments mentioned in the [console app section](#via-the-console-app)
+- **rootPath**: the path of the application directory (you may use `Path.GetDirectoryName(PatchUtils.GetCurrentExecutablePath())`, if your executable resides at the at the root of the application directory)
+- **versionInfoURL**: download URL of the *VersionInfo.info* (if you don't have a *versionInfoURL* yet, see [Generating versionInfoURL](Generating-versionInfoURL))
 
 `SimplePatchTool UseRepairPatch( bool canRepairPatch )`: sets whether or not repair patch can be used to patch the application
 
