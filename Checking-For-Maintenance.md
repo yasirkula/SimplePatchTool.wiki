@@ -7,4 +7,4 @@ If you enter a `<MaintenanceCheckURL>` to VersionInfo and store a text file at t
 
 Please note that the second character has a meaning only if you provide a custom logic for each scenario.
 
-The good thing about *MaintenanceCheckURL* is that, if you want to make sure that none of your clients are currently patching their applications while you update the files on the server, you can put the servers under maintenance for ~15 minutes before updating the files on the server, which should be enough for running SimplePatchTool instances to detect the change and stop executing. But don't forget to mark the servers as functional again after updating the files on the server.
+The good thing about *MaintenanceCheckURL* is that, if you want to make sure that none of your clients are patching their applications while you update the files on the server, you can put the servers under maintenance for ~15 minutes before updating the files on the server, which should be enough for running SimplePatchTool instances to detect the change and stop executing. But don't forget to mark the servers as functional again after updating the files on the server.
