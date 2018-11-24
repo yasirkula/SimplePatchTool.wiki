@@ -1,4 +1,4 @@
-You can use the `Patcher apply` command to test a patch from the [console app](About-the-Console-App):
+You can use the `Patcher apply` command to try applying a patch from the [console app](About-the-Console-App):
 
 - **root:** root path of the application that is to be updated
 - **versionURL:** url of the VersionInfo
