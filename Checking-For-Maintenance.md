@@ -1,7 +1,7 @@
 If you enter a `<MaintenanceCheckURL>` to VersionInfo and store a text file at that url, contents of that text file will be used to query whether or not servers are currently under maintenance. This text file has a very simple syntax:
 
 - if its first character is not **1**, it means that servers are functional
-- otherwise, it means that servers are currently under maintenance. SimplePatchTool won't apply patches while servers are under maintenance. In this case, the second character of the text file can be used to provide additional information to the [Scripting API](Applying-Patches)
+- otherwise, it means that servers are currently under maintenance. SimplePatchTool won't apply patches while servers are under maintenance. In this case, the second character of the text file can be used to provide additional information to the [Scripting API](Integrating-SimplePatchTool#fetching-the-result-of-the-operation)
   - if it is not **1**, it means that users can continue using the application while the servers are under maintenance
   - otherwise, users are not allowed to launch the app until servers become functional again
 
