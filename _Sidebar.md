@@ -1,7 +1,7 @@
 **Contents**
 
 - [Homepage](./)
-- [Integrating SimplePatchTool](Applying-Patches)
+- [Integrating SimplePatchTool](Integrating-SimplePatchTool)
   - [Generating versionInfoURL](Generating-versionInfoURL)
   - [Checking For Maintenance](Checking-For-Maintenance)
   - [Verifying Files on Server](Verifying-Files-on-Server)
