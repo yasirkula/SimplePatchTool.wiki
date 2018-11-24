@@ -52,7 +52,7 @@ To test whether or not an xml file is signed successfully, use the `Patcher veri
 
 `static bool XMLSigner.VerifyXMLFile( string xmlPath, string rsaPublicKey )`: verifies the signature of an xml file with the provided public RSA key (it must be in raw string format). Returns *false*, if the xml file is not genuine
 
-`static bool XMLSigner.VerifyXMLContents( string xml, string rsaPublicKey )`: verifies the signature of a raw xml string with the provided public RSA key (in raw string format). To verify *VersionInfo* and/or *PatchInfo* files while actually patching your app, you have to introduce this function to SimplePatchTool (see *UseVersionInfoVerifier* and *UsePatchInfoVerifier* functions [here](Applying-Patches))
+`static bool XMLSigner.VerifyXMLContents( string xml, string rsaPublicKey )`: verifies the signature of a raw xml string with the provided public RSA key (in raw string format). To verify *VersionInfo* and/or *PatchInfo* files while actually patching your app, you have to introduce this function to SimplePatchTool (see *UseVersionInfoVerifier* and *UsePatchInfoVerifier* functions [here](Integrating-SimplePatchTool#configuring-simplepatchtool))
 
 **Example code:** [SimplePatchToolConsoleApp.Program.VerifyXML](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolConsoleApp/Program.cs)
 
@@ -66,4 +66,4 @@ Fill in the *XML file* and *Public RSA Key* parameters (they correspond to the *
 
 ### Via a custom function
 
-Simply introduce your own xml verification/decryption function to SimplePatchTool via the [*UseVersionInfoVerifier* and/or *UsePatchInfoVerifier* functions](Applying-Patches).
+Simply introduce your own xml verification/decryption function to SimplePatchTool via the [*UseVersionInfoVerifier* and/or *UsePatchInfoVerifier* functions](Integrating-SimplePatchTool#configuring-simplepatchtool).
