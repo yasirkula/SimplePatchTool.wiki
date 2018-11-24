@@ -17,9 +17,9 @@
 **Extras**
 
 - [Glossary](Glossary)
-- [Testing Patches](Testing-Patches)
 - [About the Console App](About-the-Console-App)
 - [Creating Self Patcher Executable](Creating-Self-Patcher-Executable)
+- [Testing Patches](Testing-Patches)
 - [Recommended Project Structure](Recommended-Project-Structure)
 - [Localization](Localization)
 - [Scripting API Utilities](Scripting-API-Utilities)
