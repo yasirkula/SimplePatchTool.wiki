@@ -10,6 +10,7 @@
   - [Ignoring Paths in Patches](Ignoring-Paths-in-Patches)
   - [Hosting Patch Files](Hosting-Patch-Files)
   - [Updating Download Links in VersionInfo](Updating-Download-Links-in-VersionInfo)
+    - [Custom Download Links](Providing-Custom-Download-Links)
 - [Signing & Verifying Patches](Signing-&-Verifying-Patches)
   - [Generating RSA Key Pair](Generating-RSA-Key-Pair)
 
