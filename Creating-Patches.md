@@ -1,4 +1,4 @@
-**NOTE:** if this is your first time with SimplePatchTool, please see [Before Creating Your First Patch](Before-Creating-Your-First-Patch) and [Recommended Project Structure](Recommended-Project-Structure).
+**NOTE:** before creating your first patch, you should [integrate SimplePatchTool to your app](Integrating-SimplePatchTool). You are also recommended to see [Recommended Project Structure](Recommended-Project-Structure).
 
 It is possible to create patches in a number of ways:
 
@@ -64,6 +64,6 @@ When a patch is created, all the download links in the generated *VersionInfo.in
 - if your previous patch had any `<IncrementalPatch>`es in its VersionInfo, copy them to the newest VersionInfo
 - [upload the patch files to the server of your choice](Hosting-Patch-Files)
 - [update the download links in VersionInfo](Updating-Download-Links-in-VersionInfo)
-- update the *VersionInfo.info* that [you've initially uploaded to your server](Before-Creating-Your-First-Patch) with the one on your computer that you've just updated
+- update the *VersionInfo.info* that [you've initially uploaded to your server](Generating-versionInfoURL) with the one on your computer that you've just updated
 
 **NOTE:** after you create a patch, a file named `{name}_vers.sptv` will automatically be created in *root* directory. This file simply stores the *version* of the application. This file is ignored by SimplePatchTool implicitly, so you don't have to add it to the ignored paths list.
