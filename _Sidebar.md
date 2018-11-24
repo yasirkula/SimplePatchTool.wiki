@@ -1,15 +1,15 @@
 **Contents**
 
 - [Homepage](./)
+- [Integrating SimplePatchTool](Applying-Patches)
+  - [Generating versionInfoURL](Generating-versionInfoURL)
+  - [Checking For Maintenance](Checking-For-Maintenance)
+  - [Verifying Files on Server](Verifying-Files-on-Server)
+  - [Flow of Execution](Flow-of-Execution)
 - [Creating Patches](Creating-Patches)
-  - [Before Creating Your First Patch](Before-Creating-Your-First-Patch)
   - [Ignoring Paths in Patches](Ignoring-Paths-in-Patches)
   - [Hosting Patch Files](Hosting-Patch-Files)
   - [Updating Download Links in VersionInfo](Updating-Download-Links-in-VersionInfo)
-- [Applying Patches](Applying-Patches)
-  - [Flow of Execution](Flow-of-Execution)
-  - [Checking For Maintenance](Checking-For-Maintenance)
-  - [Verifying Files on Server](Verifying-Files-on-Server)
 - [Signing & Verifying Patches](Signing-&-Verifying-Patches)
   - [Generating RSA Key Pair](Generating-RSA-Key-Pair)
 
