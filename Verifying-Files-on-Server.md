@@ -1,3 +1,3 @@
 SimplePatchTool can check whether or not all the necessary patch files exist on the server and then verify that their sizes match with the VersionInfo before downloading any files. For this to work, a *HEAD* request to the file's download url should return response code 200 (*OK*) and filesize should be stored in *Content-Length* header.
 
-Please note that you also need to [instruct SimplePatchTool to verify the files on the server](Integrating-SimplePatchTool).
+Please note that you also need to [instruct SimplePatchTool to verify the files on the server](Integrating-SimplePatchTool#configuring-simplepatchtool).
