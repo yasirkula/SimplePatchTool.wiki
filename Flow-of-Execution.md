@@ -5,7 +5,6 @@ SimplePatchTool follows these steps while patching applications:
 - [check if servers are currently under maintenance (optional)](Checking-For-Maintenance)
 - compare hashes and sizes of the local files with VersionInfo to see if all files are up-to-date
 - check if we need admin permissions to update the local files
-- (*self patching*) check if user had previously terminated a running self patcher before it was finished and if so, rerun the self patcher
 - determine the cheapest patch type
 - check if there is enough free disk space
 - (*incremental patching*) for each incremental patch to apply:
