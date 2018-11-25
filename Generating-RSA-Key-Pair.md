@@ -13,7 +13,7 @@ Use the `Patcher generate_rsa_key_pair` command:
 
 `static void SecurityUtils.CreateRSAKeyPair( out string publicKey, out string privateKey )`: creates public and private RSA keys and returns them as raw strings (i.e. it doesn't save the keys to text files)
 
-**Example code:** [SimplePatchToolConsoleApp.Program.GenerateRSAKeyPair](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolConsoleApp/Program.cs)
+**Example code:** [SimplePatchToolConsoleApp.Program.GenerateRSAKeyPair](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
 
 ### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
 
