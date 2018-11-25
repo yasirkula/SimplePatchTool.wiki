@@ -1,3 +1,3 @@
-To generate the console app, open **SimplePatchTool.sln** and rebuild the **SimplePatchToolConsoleApp** project. If you are targeting *.NET Standard 2.0* or *.NET Core 2.0*, you'll need to add [this NuGet package](https://www.nuget.org/packages/System.Security.Cryptography.Xml/) as reference to the **SimplePatchToolSecurity** project.
+To generate the console app, open [SimplePatchToolExtras.sln](https://github.com/yasirkula/SimplePatchTool/tree/master/Extras) and rebuild the **SimplePatchToolConsoleApp** project. If you are targeting *.NET Standard 2.0* or *.NET Core 2.0*, you'll need to add [this NuGet package](https://www.nuget.org/packages/System.Security.Cryptography.Xml/) as reference to the **SimplePatchToolSecurity** project.
 
 Console app uses two kinds of arguments: string arguments and flags. String arguments should be entered as `-argName="arg value"`, whereas flags should be entered directly as `-argName`.
