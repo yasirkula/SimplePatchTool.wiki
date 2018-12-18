@@ -1,6 +1,6 @@
 With SimplePatchTool, you have two options for download links inside *VersionInfo.info*:
 
-## Using BaseDownloadURL
+## A. Using BaseDownloadURL
 
 If you provide a `<BaseDownloadURL>` (e.g. `<BaseDownloadURL>http://myserver.com/dl?</BaseDownloadURL>`), SimplePatchTool will automatically construct download urls by appending the downloaded file's relative path to the BaseDownloadURL as following:
 
@@ -9,6 +9,6 @@ If you provide a `<BaseDownloadURL>` (e.g. `<BaseDownloadURL>http://myserver.com
 
 **NOTE:** names of the *RepairPatch* and *IncrementalPatch* directories are defined inside the [PatchParameters](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Utilities/PatchParameters.cs) class.
 
-## Providing Custom Download Links
+## B. Providing Custom Download Links
 
 See [Providing Custom Download Links](Providing-Custom-Download-Links).
