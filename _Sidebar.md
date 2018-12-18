@@ -14,6 +14,10 @@
 - [Signing & Verifying Patches](Signing-&-Verifying-Patches)
   - [Generating RSA Key Pair](Generating-RSA-Key-Pair)
 
+**Tutorials**
+- [Self Patching App](Self-Patching-App-Tutorial)
+- [Launcher](Launcher-Tutorial)
+
 **Extras**
 
 - [Glossary](Glossary)
