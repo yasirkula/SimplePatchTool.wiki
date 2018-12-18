@@ -44,7 +44,7 @@ With SimplePatchTool, you can host your patch files virtually anywhere you want 
 
 ### Example Directory Structure
 
-After following this tutorial, patch files on your server should look similar to this:
+After following this tutorial, patch files on your server should be organized similar to this:
 
 **Initial version**
 
