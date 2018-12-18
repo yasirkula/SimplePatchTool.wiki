@@ -51,7 +51,7 @@ After following this tutorial, patch files on your server should be organized si
 ```
 PatchFilesServer/
 └── RepairPatch/
-    └── *Repair patch files*
+    └── ...Repair patch files...
 ```
 
 **Second version**
@@ -59,7 +59,7 @@ PatchFilesServer/
 ```
 PatchFilesServer/
 ├── RepairPatch/
-│   └── *Repair patch files*
+│   └── ...Repair patch files...
 └── IncrementalPatch/
     ├── 1_0__1_1.info // patches from 1.0 to 1.1
     └── 1_0__1_1.patch
@@ -70,7 +70,7 @@ PatchFilesServer/
 ```
 PatchFilesServer/
 ├── RepairPatch/
-│   └── *Repair patch files*
+│   └── ...Repair patch files...
 └── IncrementalPatch/
     ├── 1_0__1_1.info // patches from 1.0 to 1.1
     ├── 1_0__1_1.patch
