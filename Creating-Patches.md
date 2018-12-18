@@ -1,5 +1,7 @@
 **NOTE:** before creating your first patch, you should [integrate SimplePatchTool to your app](Integrating-SimplePatchTool). You are also recommended to see [Recommended Project Structure](Recommended-Project-Structure).
 
+## 1. Creating a Patch
+
 It is possible to create patches in a number of ways:
 
 ### [Via the console app](About-the-Console-App)
@@ -57,13 +59,13 @@ These parameters correspond to the *root*, *prevRoot*, *out*, *name* and *versio
 
 Clicking the **Create Patch** button starts generating the patch asynchronously, whereas the **Generate Console Command** button outputs a console command that can be used to generate the patch [via the console app](#via-the-console-app).
 
-## After Creating a New Patch
+## 2. After Creating a New Patch
 
 When a patch is created, all the download links in the generated *VersionInfo.info* file will be blank and it will have only one `<IncrementalPatch>` in it (or zero, if it is your first patch or you chose not to create an incremental patch). To address these issues, follow these steps:
 
 - if your previous patch had any `<IncrementalPatch>`es in its VersionInfo, copy them to the newest VersionInfo
 - [upload the patch files to the server of your choice](Hosting-Patch-Files)
 - [update the download links in VersionInfo](Updating-Download-Links-in-VersionInfo)
-- update the *VersionInfo.info* that [you've initially uploaded to your server](Generating-versionInfoURL) with the one on your computer that you've just updated
+- update the *VersionInfo.info* [on your server](Generating-versionInfoURL) with the one on your computer whose download links you've just updated
 
 **NOTE:** after you create a patch, a file named `{name}_vers.sptv` will automatically be created in *root* directory. This file simply stores the *version* of the application. This file is ignored by SimplePatchTool implicitly, so you don't have to add it to the ignored paths list.
