@@ -7,6 +7,11 @@ Welcome to SimplePatchTool's wiki! You are highly recommended to take a look at 
 3. whenever you update the app, create another patch and push it to the server
 4. each time you push a new patch to the server, your clients will automatically fetch it and keep themselves up-to-date
 
+## Tutorials
+
+- [Creating a self patching app](Self-Patching-App-Tutorial)
+- [Creating a launcher](Launcher-Tutorial)
+
 ## Project Structure
 
 **SimplePatchTool.sln** consists of 3 projects:
