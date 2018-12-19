@@ -4,7 +4,7 @@ To add patching support to your apps, you can create an instance of **SimplePatc
 
 `public SimplePatchTool( string rootPath, string versionInfoURL )`: creates a new SimplePatchTool instance
 
-- **rootPath**: the path of the application directory (you may use `Path.GetDirectoryName(PatchUtils.GetCurrentExecutablePath())`, if your executable resides at the at the root of the application directory)
+- **rootPath**: the path of the application directory (you may use `Path.GetDirectoryName(PatchUtils.GetCurrentExecutablePath())`, if your executable resides at the root of the application directory)
 - **versionInfoURL**: download URL of the *VersionInfo.info* (if you don't have a *versionInfoURL* yet, see [Generating versionInfoURL](Generating-versionInfoURL))
 
 ### Configuring SimplePatchTool
@@ -40,6 +40,8 @@ patcher.UseVersionInfoVerifier( ( ref string xml ) => XMLSigner.VerifyXMLContent
 
 `bool Run( bool selfPatching )`: starts patching the application directory (*rootPath*) asynchronously in a separate thread. It is not mandatory to check for updates beforehand because this function internally checks for updates, as well. You can perform self patching only if you have a self patcher executable that was distributed with your application. This function returns *false*, if SimplePatchTool is already running
 
+**NOTE:** any application can self patch itself, which eliminates the need for a launcher; but it is not recommended for large applications because if user terminates the self patcher executable before it updates all the files in the application directory (which may take some time for large applications), then the application may become corrupt.
+
 ### Fetching SimplePatchTool's progress
 
 `string FetchLog()`: fetches the next log that SimplePatchTool has generated. Returns *null*, if there is no log in the queue
@@ -73,5 +75,3 @@ patcher.UseVersionInfoVerifier( ( ref string xml ) => XMLSigner.VerifyXMLContent
 `bool ApplySelfPatch( string selfPatcherExecutable, string postSelfPatchExecutable = null )`: terminates the app and runs the self patcher executable. You must pass the path of the self patcher executable to the **selfPatcherExecutable** parameter. If you'd like to launch an executable after self patcher executes successfully (e.g. to restart the app after self patching is complete), pass the path of that executable to the **postSelfPatchExecutable** parameter. This function should only be called if *Operation* is *SelfPatching* and *Result* is *Success*. Returns *false*, if something goes wrong
 
 **Example code:** [SimplePatchToolConsoleApp.Program.CheckForUpdates](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs) and [SimplePatchToolConsoleApp.Program.ApplyPatch](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs). Also see the [WinForms-based launcher](https://github.com/yasirkula/SimplePatchTool/tree/master/Extras#launcherwinforms) example.
-
-**NOTE:** it is possible for an application to self patch itself, which eliminates the need for a launcher; but it is not recommended for large applications because if user terminates the self patcher executable before it updates all the files in the application directory (which may take some time for large applications), then the application may become corrupt.
