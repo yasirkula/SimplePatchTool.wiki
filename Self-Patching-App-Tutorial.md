@@ -1,5 +1,7 @@
 In this tutorial, you will see how to add self patching support to a simple console app. This process can easily be applied to a GUI-based app, as well.
 
+**Video tutorial:** https://www.youtube.com/watch?v=YUwgsfYQKFo
+
 - create a console app project and add **SimplePatchToolCore.dll** as reference to it
 - change *Program.cs* as following:
 
