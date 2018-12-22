@@ -103,7 +103,7 @@ namespace SPTSelfPatchingAppDemo
 
 - follow [these steps](https://github.com/yasirkula/SimplePatchTool/wiki/Generating-versionInfoURL) and paste VersionInfo's url to the **VERSION_INFO_URL** constant
 - build the project and move the generated executables and libraries to an empty directory (let's say *SelfPatcherBuild*)
-- [create a self patcher executable](Creating-Self-Patcher-Executable) and put it inside an empty subdirectory called *SPPatcher* inside *SelfPatcherBuild* (if your self patcher executable is not named *Patcher.exe*, update the value of the **SELF_PATCHER_PATH** variable, rebuild the project and update the files inside *SelfPatcherBuild* directory)
+- [create a self patcher executable](Creating-Self-Patcher-Executable) and put it inside an empty subdirectory called *SPPatcher* inside *SelfPatcherBuild* (if your self patcher executable is not named *Patcher.exe*, update the **SELF_PATCHER_PATH** variable, rebuild the project and replace the files inside *SelfPatcherBuild*)
 - [create a patch using the *SelfPatcherBuild* directory as **-root** path](https://github.com/yasirkula/SimplePatchTool/wiki/Creating-Patches#1-creating-a-patch)
 - don't forget to complete the [After Creating a New Patch](https://github.com/yasirkula/SimplePatchTool/wiki/Creating-Patches#2-after-creating-a-new-patch) part
 - now, increment the value of **VERSION**, rebuild the project and move the files to another empty directory (let's say *SelfPatcherBuild2*)
