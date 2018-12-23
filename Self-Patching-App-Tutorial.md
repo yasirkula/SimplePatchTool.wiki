@@ -58,7 +58,7 @@ namespace SPTSelfPatchingAppDemo
 								Console.WriteLine( "App will restart itself to finalize the update. Hit Enter to proceed..." );
 								Console.ReadLine();
 
-								if( !patcher.ApplySelfPatch( SELF_PATCHER_PATH, PatchUtils.GetCurrentExecutablePath() ) )
+								if( !patcher.ApplySelfPatch( Path.Combine( Path.GetDirectoryName( PatchUtils.GetCurrentExecutablePath() ), SELF_PATCHER_PATH ), PatchUtils.GetCurrentExecutablePath() ) )
 								{
 									FetchLogs( patcher );
 									Console.WriteLine( "Something went wrong" );
@@ -103,14 +103,14 @@ namespace SPTSelfPatchingAppDemo
 }
 ```
 
-- follow [these steps](https://github.com/yasirkula/SimplePatchTool/wiki/Generating-versionInfoURL) and paste VersionInfo's url to the **VERSION_INFO_URL** constant
+- follow [these steps](Generating-versionInfoURL) and paste VersionInfo's url to the **VERSION_INFO_URL** constant
 - decide on where you'd like to put the self patcher executable at and fill **SELF_PATCHER_PATH** accordingly. The default and [the recommended way](Recommended-Project-Structure) is to put it inside a subdirectory called *SPPatcher*
 - build the project and move the generated executables and libraries to an empty directory (let's say *Build1*)
 - [create a self patcher executable](Creating-Self-Patcher-Executable) and put it inside an empty subdirectory called *SPPatcher* inside *Build1* (if you changed the value of *SELF_PATCHER_PATH*, then rename the subdirectory accordingly)
-- [create a patch using the *Build1* directory as **-root** path](https://github.com/yasirkula/SimplePatchTool/wiki/Creating-Patches#1-creating-a-patch)
-- don't forget to complete the [After Creating a New Patch](https://github.com/yasirkula/SimplePatchTool/wiki/Creating-Patches#2-after-creating-a-new-patch) part
+- [create a patch using the *Build1* directory as **-root** path](Creating-Patches#1-creating-a-patch)
+- don't forget to complete the [After Creating a New Patch](Creating-Patches#2-after-creating-a-new-patch) part
 - now, increment the value of **VERSION**, rebuild the project and move the files to another empty directory (let's say *Build2*)
 - copy&paste the *SPPatcher* subdirectory from *Build1* to *Build2*
-- [create a patch using *Build2* as **-root** path and *Build1* as **-prevRoot** path while also increasing the value of **-version**](https://github.com/yasirkula/SimplePatchTool/wiki/Creating-Patches#1-creating-a-patch)
+- [create a patch using *Build2* as **-root** path and *Build1* as **-prevRoot** path while also increasing the value of **-version**](Creating-Patches#1-creating-a-patch)
 - if you get an error message like `ERROR: directory ... is not empty` while creating the patch, make sure to point the **-out** path to an empty directory
 - if you now launch the executable inside *Build1*, you'll see that it'll detect the update and prompt you to update itself to the latest version
