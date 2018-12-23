@@ -9,6 +9,7 @@ It is recommended that you complete the [Self Patching App Tutorial](Self-Patchi
 - if you want the launcher to fetch patch notes from a URL, paste the URL to **PATCH_NOTES_URL**
 - decide on where you'd like to put the self patcher executable at and fill **SELF_PATCHER_PATH** accordingly. The default and [the recommended way](Recommended-Project-Structure) is to put it inside a subdirectory called *SPPatcher*
 - build the project and move the generated executables and libraries to an empty directory (let's say *LauncherBuild1*)
+- [create a self patcher executable](Creating-Self-Patcher-Executable) and put it inside an empty subdirectory called *SPPatcher* inside *LauncherBuild1* (if you changed the value of *SELF_PATCHER_PATH*, then rename the subdirectory accordingly)
 - build another project to another empty directory (let's say *MainAppBuild1*) and name the executable *MainApp.exe* (this directory will be our main app)
 - create a text file called *IgnoredPaths.txt* and add `MainApp/` to it
 - [create a patch for the launcher using *LauncherBuild1* directory as **-root** path and the path of *IgnoredPaths.txt* as **ignoredPaths**](Creating-Patches#via-unity-plugin)
