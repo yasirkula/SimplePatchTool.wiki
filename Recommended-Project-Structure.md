@@ -2,7 +2,7 @@
 
 2. If you are planning to update/launch the main app via a launcher app that can self patch itself, then it is recommended that you put the main app (together with any of its files/dependencies) inside a subdirectory (let's say *MainApp*) in the launcher's directory while distributing your app. While creating patch(es) for the launcher, you should add `MainApp/` to the ignored paths list. This way, MainApp will not be seen as an obsolete directory while self patching the launcher. Finally, while updating the main app via the launcher, you should use `{APPLICATION_DIRECTORY}\MainApp` as the root path.
 
-How your builds should be structured:
+So, here's how your builds should be structured:
 
 ```
 Builds/
@@ -24,7 +24,7 @@ Builds/
         └── ...Main app files and directories (v3)...
 ```
 
-How you should distribute your app to the clients:
+And here's how you should distribute your app to the clients:
 
 ```
 LauncherRootPath/
