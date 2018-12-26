@@ -2,6 +2,8 @@ In this tutorial, you'll create and test a launcher that can self patch itself i
 
 It is recommended that you complete the [Self Patching App Tutorial](Self-Patching-App-Tutorial) before starting this tutorial.
 
+**Video tutorial:** https://www.youtube.com/watch?v=z5-5TJTN_7w
+
 - [read these instructions to understand the recommended project structure for launchers](Recommended-Project-Structure)
 - open the [LauncherWinForms](https://github.com/yasirkula/SimplePatchTool/tree/master/Extras#launcherwinforms) project
 - [generate versionInfoURL's](Generating-versionInfoURL) for the launcher and the main app and paste them to the **LAUNCHER_VERSIONINFO_URL** and **MAINAPP_VERSIONINFO_URL** constants of *LauncherWindow.cs*
