@@ -42,7 +42,7 @@ With SimplePatchTool, you can host your patch files virtually anywhere you want 
 3. upload the contents of the *PatchFiles/IncrementalPatch* directory (if exists) into the *PatchFilesServer/IncrementalPatch* directory. If *PatchFilesServer/IncrementalPatch* directory does not exist, create it manually
 4. make sure that *PatchFilesServer* and its contents (recursive) are public
 
-### Example Directory Structure
+## Example Directory Structure
 
 After following this tutorial, patch files on your server should be organized similar to this:
 
