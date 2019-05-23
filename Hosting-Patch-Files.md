@@ -8,14 +8,10 @@ With SimplePatchTool, you can host your patch files virtually anywhere you want 
 
 ## B. Dropbox™
 
-**B.1. If this is your first patch**
-
 1. *(first time only)* create an empty directory on your Dropbox (let's say *PatchFilesServer*)
 2. drag&drop the contents of *PatchFiles* directory into the *PatchFilesServer* directory
 
 ## C. Custom Server
-
-**C.1. If this is your first patch**
 
 1. *(first time only)* create an empty directory on your server (let's say *PatchFilesServer*)
 2. upload the contents of *PatchFiles* directory into the *PatchFilesServer* directory
