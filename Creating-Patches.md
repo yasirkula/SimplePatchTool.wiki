@@ -1,71 +1,17 @@
-**NOTE:** before creating your first patch, you should [integrate SimplePatchTool to your app](Integrating-SimplePatchTool). You are also recommended to see [Recommended Project Structure](Recommended-Project-Structure).
+**NOTE:** before creating your first patch, you should [integrate SimplePatchTool to your app](Integrating-SimplePatchTool). You are also recommended to see the [Recommended Project Structure](Recommended-Project-Structure), as well.
 
-## 1. Creating a Patch
+### 1. Creating a Patch
 
-It is possible to create patches in a number of ways:
+There are two ways to create patches:
 
-### [Via the console app](About-the-Console-App)
+- [Using ProjectManager (recommended)](Creating-Patches-via-ProjectManager)
+- [Using PatchCreator (legacy)](Creating-Patches-via-PatchCreator)
 
-Use the `Patcher create` command. It takes the following arguments:
+### 2. After Creating a New Patch
 
-- **root:** path of the up-to-date (latest) version of your application
-- **out:** patch files will be generated here
-- **name:** a unique name for your SimplePatchTool project. This name is used in several key locations, so give it a meaningful name with low collision chance and try not to change it after releasing the first version of your app. Name can only contain English letters and numbers
-- **version:** version code of the latest version of your app, e.g. `1.0`, `0.4.11.3` and so on
-- **prevRoot:** (*optional*) path of the previous version of your application. Providing a *prevRoot* will create an incremental patch. If this is the first release of your app, don't use this argument
-- **ignoredPaths:** (*optional*) path of a text file that stores paths of files/directories relative to the root path that [SimplePatchTool should ignore](Ignoring-Paths-in-Patches). One ignored path per line
-- **dontCreateRepairPatch:** (*optional*)(**_flag_**) as the name suggests, instructs SimplePatchTool to not generate a repair patch. Might be useful when e.g. you have created a patch from version 1.2 to 1.3 and now you want to create only an incremental patch that patches directly from version 1.1 to 1.3 (and not wait for SimplePatchTool to regenerate the same repair files)
-- **silent:** (*optional*)(**_flag_**) progress will not be logged to the console
-
-**Example:** `Patcher create -root="C:\App v1.1" -prevRoot="C:\App v1.0" -version="1.1" -out="C:\Users\USERNAME\Desktop\PatchFiles" -name="MyProjectName"`
-
-### Via Scripting API
-
-**Namespace:** SimplePatchToolCore
-
-`public PatchCreator( string rootPath, string outputPath, string projectName, VersionCode version )`: creates a new PatchCreator instance. Its parameters correspond to the *root*, *out*, *name* and *version* arguments mentioned in the [console app section](#via-the-console-app). *VersionCode* supports implicit casting from *string*
-
-`PatchCreator LoadIgnoredPathsFromFile( string pathToIgnoredPathsList )`: corresponds to the *ignoredPaths* argument mentioned in the [console app section](#via-the-console-app)
-
-`PatchCreator AddIgnoredPath( string ignoredPath )`: PatchCreator [ignores](Ignoring-Paths-in-Patches) the specified path
-
-`PatchCreator AddIgnoredPaths( IEnumerable<string> ignoredPaths )`: PatchCreator [ignores](Ignoring-Paths-in-Patches) the specified paths
-
-`PatchCreator CreateRepairPatch( bool value )`: sets whether or not a repair patch should be generated
-
-`PatchCreator CreateIncrementalPatch( bool value, string previousVersionRoot = null )`: sets whether or not an incremental patch should be generated. If **value** is equal to *true*, a **previousVersionRoot** must be provided (which corresponds to the *prevRoot* argument mentioned in the [console app section](#via-the-console-app))
-
-`PatchCreator SilentMode( bool silent )`: sets whether or not PatchCreator should log anything
-
-`bool Run()`: starts creating the patch asynchronously in a separate thread. This function will return *false*, if PatchCreator is already running
-
-`string FetchLog()`: fetches the next log that PatchCreator has generated. Returns *null*, if there is no log in the queue
-
-`void Cancel()`: cancels the operation
-
-`bool IsRunning { get; }`: returns *true* if PatchCreator is currently running
-
-`PatchResult Result { get; }`: returns *PatchResult.Success* if patch is created successfully, *PatchResult.Failed* otherwise. Its value should be checked after *IsRunning* returns *false*
-
-**Example code:** [SimplePatchToolConsoleApp.Program.CreatePatch](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
-
-### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
-
-Open **Window-Simple Patch Tool** window and switch to the **CREATE** tab:
-
-![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-create.png)
-
-These parameters correspond to the *root*, *prevRoot*, *out*, *name* and *version* arguments mentioned in the [console app section](#via-the-console-app). Instead of providing the [ignored paths](Ignoring-Paths-in-Patches) via a text file, you should enter them directly to the *Ignored paths* field. By default, `*output_log.txt` is ignored, which is the log file that Unity automatically generates.
-
-Clicking the **Create Patch** button starts generating the patch asynchronously, whereas the **Generate Console Command** button outputs a console command that can be used to generate the patch [via the console app](#via-the-console-app).
-
-## 2. After Creating a New Patch
-
-When a patch is created, all the download links in the generated *VersionInfo.info* file will be blank and it will have only one `<IncrementalPatch>` in it (or zero, if it is your first patch or you chose not to create an incremental patch). To address these issues, follow these steps:
-
-- if your previous patch had any `<IncrementalPatch>`es in its VersionInfo, copy them to the newest VersionInfo
+- (*PatchCreator only*) if your previous patch had any `<IncrementalPatch>`es in its VersionInfo, copy them to the newest VersionInfo. *ProjectManager* will do this automatically for you
 - [upload the patch files to the server of your choice](Hosting-Patch-Files)
 - [update the download links in VersionInfo](Updating-Download-Links-in-VersionInfo)
-- update the *VersionInfo.info* [on your server](Generating-versionInfoURL) with the one on your computer whose download links you've just updated
+- update the *VersionInfo.info* [on your server](Generating-versionInfoURL)
 
-**NOTE:** after you create a patch, a file named `{name}_vers.sptv` will automatically be created in *root* directory. This file simply stores the *version* of the application. This file is ignored by SimplePatchTool implicitly, so you don't have to add it to the ignored paths list.
+**NOTE:** after you create a patch, a file named `{PROJECT_NAME}_vers.sptv` will automatically be created in the new version's directory. This file simply stores the version of the application.
