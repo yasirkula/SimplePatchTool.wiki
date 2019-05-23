@@ -88,7 +88,7 @@ void VersionFetched( string currentVersion, string newVersion ); // New version'
 void Finished(); // Currently running operation has finished
 ```
 
-Though you can implement the SimplePatchTool.IListener interface yourself, be aware that any expensive operations performed in these callbacks will block the patcher's thread. Instead, you are recommended to use the **PatcherAsyncListener** class which has a dedicated event for each callback and runs these events in a separate thread.
+Though you can implement the SimplePatchTool.IListener interface yourself, be aware that any expensive operations performed in these callbacks will block the patcher's thread. Instead, you are recommended to use the **PatcherAsyncListener** class which has a dedicated event for each callback and runs these events in a separate thread (if you are using [Unity](https://github.com/yasirkula/UnitySimplePatchTool/), use the **PatcherListener** class to receive callbacks on the main thread).
 
 ### Fetching the result of the operation
 
