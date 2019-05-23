@@ -12,7 +12,7 @@ A project is basically a directory that contains the following files and folders
 
 ### Contents
 
-- [Creating a project](Project:-Create)
-- [Generating a patch](Project:-Generating-Patch)
-- [Updating download links with *DownloadLinks.txt*](Project:-Updating-Download-Links)
-- [Signing & Verifying patches with *public.key* and *private.key*](Project:-Signing-&-Verifying-Patches)
+- [Creating a project](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Create)
+- [Generating a patch](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Generating-Patch)
+- [Updating download links with *DownloadLinks.txt*](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Updating-Download-Links)
+- [Signing & Verifying patches with *public.key* and *private.key*](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Signing-&-Verifying-Patches)
