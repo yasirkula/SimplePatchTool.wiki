@@ -50,5 +50,5 @@ You have to write a custom server script to help you generate the download links
 
 Depending on how you've created your patch, the steps you should follow to update your VersionInfo's download links with the *download links holder* vary slightly:
 
-- [Using ProjectManager](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Updating-Download-Links)
+- [Using ProjectManager (recommended)](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Updating-Download-Links)
 - [Using legacy method](https://github.com/yasirkula/SimplePatchTool/wiki/Legacy:-Updating-Download-Links)
