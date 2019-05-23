@@ -11,7 +11,7 @@ There are two ways to create patches:
 - **Using PatchCreator (legacy)**
   1. [Generate the patch](Creating-Patches-via-PatchCreator)
   2. if your previous patch had any `<IncrementalPatch>`es in its VersionInfo, copy them to the newest VersionInfo
-  3. [upload the patch files to the server of your choice](Hosting-Patch-Files)
+  3. [upload the patch files to the server of your choice](Hosting-Patch-Files/d95aaef376063777ea5e6911d875e890eb7ce935)
   4. [update the download links in VersionInfo](Updating-Download-Links-in-VersionInfo)
   5. update the *VersionInfo.info* [on your server](Generating-versionInfoURL)
 
