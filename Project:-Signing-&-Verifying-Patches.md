@@ -1,4 +1,4 @@
-**NOTE:** after signing an XML file, changing even a single letter in that XML will invalidate its signature. Thus, if you change your VersionInfo and/or PatchInfo'es after signing them, you need to sign them again.
+**NOTE:** after signing an XML file, changing even a single letter in that file will invalidate its signature. Thus, if you change your VersionInfo and/or PatchInfo'es after signing them, you need to sign them again.
 
 # Signing VersionInfo and/or PatchInfo's
 
