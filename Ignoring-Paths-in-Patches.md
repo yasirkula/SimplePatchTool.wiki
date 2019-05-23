@@ -3,3 +3,5 @@ While [creating patches](Creating-Patches), you can instruct SimplePatchTool to 
 Ignored paths are evaluated as regular expressions: currently, only **\*** (zero or more characters) and **?** (zero or one character) special characters are supported.
 
 To ignore a specific directory, end its relative path with a **/** character, e.g. `bin/Data/Logs/`.
+
+It is also possible to ignore a path at runtime in your applications. To do so, you need to [register a SimplePatchTool.IListener](Integrating-SimplePatchTool#fetching-simplepatchtools-progress) to SimplePatchTool and call `versionInfo.AddIgnoredPath(string ignoredPath)` in the listener's *VersionInfoFetched* callback.
