@@ -22,9 +22,6 @@ bool signVersionInfo = true;
 bool signPatchInfos = true;
 
 ProjectManager project = new ProjectManager( projectRoot );
-
-// For this to work, you must have called the SecurityUtils.CreateRSAKeyPairInDirectory function 
-// when the project was created (if you created the project via Scripting API)
 SecurityUtils.SignXMLsWithKeysInDirectory( project.GetXMLFiles( signVersionInfo, signPatchInfos ), project.utilitiesPath );
 ```
 
