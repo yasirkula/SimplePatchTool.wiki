@@ -12,7 +12,6 @@
   - [Updating Download Links in VersionInfo](Updating-Download-Links-in-VersionInfo)
     - [Custom Links](Providing-Custom-Download-Links)
 - [Signing & Verifying Patches](Signing-&-Verifying-Patches)
-  - [Generating RSA Key Pair](Generating-RSA-Key-Pair)
 
 **Tutorials**
 - [Self Patching App](Self-Patching-App-Tutorial)
