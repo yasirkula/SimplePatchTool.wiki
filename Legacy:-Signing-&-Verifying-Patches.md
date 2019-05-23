@@ -1,0 +1,41 @@
+## Signing Patches
+
+**IMPORTANT:** if you change the contents of an xml file after signing it, you have to sign it again. Otherwise, the signature will no longer be valid.
+
+### [Via the console app](About-the-Console-App)
+
+To sign the `VersionInfo.info` file or a `{version1}__{version2}.info` file (i.e. *PatchInfo* file), use the `Patcher sign_xml` command:
+
+- **xml:** path of the xml file to sign
+- **key:** path of the **private** RSA key
+
+**Example:** `Patcher sign_xml -xml="C:\Users\USERNAME\Desktop\PatchFiles\VersionInfo.info" -key="C:\Users\USERNAME\Desktop\RSA_private"`
+
+### Via Scripting API
+
+**Namespace:** SimplePatchToolSecurity
+
+`static void XMLSigner.SignXMLFile( string xmlPath, string rsaPrivateKey )`: signs an xml file with the provided private RSA key. Note that **rsaPrivateKey** should hold the contents of the private key as a raw string (i.e. don't pass the path of the key here)
+
+**Example code:** [SimplePatchToolConsoleApp.Program.SignXML](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
+
+## Verifying Patches
+
+### [Via the console app](About-the-Console-App)
+
+To test whether or not an xml file is signed successfully, use the `Patcher verify_xml` command:
+
+- **xml:** path of the signed xml file
+- **key:** path of the **public** RSA key
+
+**Example:** `Patcher verify_xml -xml="C:\Users\USERNAME\Desktop\PatchFiles\VersionInfo.info" -key="C:\Users\USERNAME\Desktop\RSA_public"`
+
+### Via Scripting API
+
+**Namespace:** SimplePatchToolSecurity
+
+`static bool XMLSigner.VerifyXMLFile( string xmlPath, string rsaPublicKey )`: verifies the signature of an xml file with the provided public RSA key (it must be in raw string format). Returns *false*, if the xml file is not genuine
+
+`static bool XMLSigner.VerifyXMLContents( string xml, string rsaPublicKey )`: verifies the signature of a raw xml string with the provided public RSA key (in raw string format). To verify *VersionInfo* and/or *PatchInfo* files while actually patching your app, you have to introduce this function to SimplePatchTool (see *UseVersionInfoVerifier* and *UsePatchInfoVerifier* functions [here](Integrating-SimplePatchTool#configuring-simplepatchtool))
+
+**Example code:** [SimplePatchToolConsoleApp.Program.VerifyXML](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
