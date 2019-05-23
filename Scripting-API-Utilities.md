@@ -2,6 +2,8 @@
 
 `static VersionCode PatchUtils.GetVersion( string rootPath, string projectName )`: returns the current version of an app residing in *rootPath*. Here, *projectName* should match the *Name* element of the app's VersionInfo
 
+`static string GetCurrentAppVersion( string projectName = null )`: finds this app's version by searching its directory for any version holder files. If none found, returns *null*. If you know the *Name* of the project's VersionInfo, you should enter it to *projectName*
+
 `static bool PatchUtils.CheckWriteAccessToFolder( string path )`: returns whether or not we have permission to write to the specified folder. SimplePatchTool automatically calls this function before downloading any patch files
 
 `static string PatchUtils.GetCurrentExecutablePath()`: returns the path of the currently running executable (the application itself). Can be used to get the absolute path of the application directory or its value can be passed to the *postSelfPatchExecutable* parameter of the *SimplePatchTool.ApplySelfPatch* function to restart the app after self patching finishes
