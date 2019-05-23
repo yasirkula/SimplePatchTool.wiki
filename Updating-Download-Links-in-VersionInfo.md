@@ -6,8 +6,9 @@ If you provide a `<BaseDownloadURL>` (e.g. `<BaseDownloadURL>http://myserver.com
 
 - repair patch files: e.g. *MyDir/file.bin* will be downloaded from `http://myserver.com/dl?RepairPatch/MyDir/file.bin.lzdat`
 - incremental patch files: e.g. *1_0__1_1.patch* will be downloaded from `http://myserver.com/dl?IncrementalPatch/1_0__1_1.patch` and *1_0__1_1.info* will be downloaded from `http://myserver.com/dl?IncrementalPatch/1_0__1_1.info`
+- installer patch will be downloaded from `http://myserver.com/dl?InstallerPatch/Installer.patch`
 
-**NOTE:** names of the *RepairPatch* and *IncrementalPatch* directories are defined inside the [PatchParameters](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Utilities/PatchParameters.cs) class.
+**NOTE:** names of the *RepairPatch*, *IncrementalPatch* and *InstallerPatch* directories are defined inside the [PatchParameters](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Utilities/PatchParameters.cs) class.
 
 ## B. Providing Custom Download Links
 
