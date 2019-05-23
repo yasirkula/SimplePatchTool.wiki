@@ -22,4 +22,4 @@ project.UpdateDownloadLinks();
 
 ![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window.png)
 
-Simply open the **Window-Simple Patch Tool** window, enter an empty directory's path and click **Update Download Links**.
+Simply open the **Window-Simple Patch Tool** window, enter the project directory's path and click **Update Download Links**.
