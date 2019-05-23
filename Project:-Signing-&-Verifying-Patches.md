@@ -1,8 +1,8 @@
 **NOTE:** after signing an XML file, changing even a single letter in that file will invalidate its signature. Thus, if you change your VersionInfo and/or PatchInfo'es after signing them, you need to sign them again.
 
-# Signing VersionInfo and/or PatchInfo's
+## Signing Patches
 
-## [Via the console app](About-the-Console-App)
+### [Via the console app](About-the-Console-App)
 
 Use the `Patcher project_sign_xmls` command. It takes the following arguments:
 
@@ -13,7 +13,7 @@ Use the `Patcher project_sign_xmls` command. It takes the following arguments:
 
 **Example:** `Patcher project_sign_xmls -projectRoot="C:\MyProject"`
 
-## Via Scripting API
+### Via Scripting API
 
 **Namespace:** SimplePatchToolCore and SimplePatchToolSecurity
 
@@ -28,17 +28,17 @@ ProjectManager project = new ProjectManager( projectRoot );
 SecurityUtils.SignXMLsWithKeysInDirectory( project.GetXMLFiles( signVersionInfo, signPatchInfos ), project.utilitiesPath );
 ```
 
-## [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
 
 ![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window.png)
 
 Simply open the **Window-Simple Patch Tool** window, enter an empty directory's path and click **Sign XMLs**.
 
-# Verifying VersionInfo and/or PatchInfo's
+## Verifying Patches
 
 You are recommended to verify your XML files' signatures to see if they were signed properly before using them.
 
-## [Via the console app](About-the-Console-App)
+### [Via the console app](About-the-Console-App)
 
 Use the `Patcher project_verify_xmls` command. It takes the following arguments:
 
@@ -49,7 +49,7 @@ Use the `Patcher project_verify_xmls` command. It takes the following arguments:
 
 **Example:** `Patcher project_verify_xmls -projectRoot="C:\MyProject"`
 
-## Via Scripting API
+### Via Scripting API
 
 **Namespace:** SimplePatchToolCore and SimplePatchToolSecurity
 
@@ -69,7 +69,7 @@ else
 	Console.WriteLine( "All XMLs are verified..." );
 ```
 
-## [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
 
 ![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window.png)
 
