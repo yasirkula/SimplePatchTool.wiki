@@ -30,10 +30,6 @@ Use the `Patcher project_create` command. It takes the following arguments:
 ```csharp
 ProjectManager project = new ProjectManager( projectRoot );
 project.CreateProject();
-
-// The code below is optional and uses the SimplePatchToolSecurity namespace
-// Create an RSA key pair inside the utilities folder of the project
-SecurityUtils.CreateRSAKeyPairInDirectory( project.utilitiesPath );
 ```
 
 ### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
