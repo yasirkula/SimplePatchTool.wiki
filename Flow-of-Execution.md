@@ -5,6 +5,7 @@ SimplePatchTool follows these steps while patching applications:
 - [check if servers are currently under maintenance (optional)](Checking-For-Maintenance)
 - compare hashes and sizes of the local files with VersionInfo to see if all files are up-to-date
 - check if we need admin permissions to update the local files
+- [check if there are multiple running instances of the application (optional)](Integrating-SimplePatchTool#configuring-simplepatchtool)
 - determine the cheapest patch type
 - check if there is enough free disk space
 - (*incremental patching*) for each incremental patch to apply:
@@ -19,6 +20,10 @@ SimplePatchTool follows these steps while patching applications:
   - [verify that the newest version of the file exists on the server and matches the signature provided in VersionInfo (optional)](Verifying-Files-on-Server)
   - download the file from the server and decompress it
   - replace local file with the decompressed file
+- (*installer patching*):
+  - [verify that the compressed archive file exists on the server and matches the signature provided in VersionInfo (optional)](Verifying-Files-on-Server)
+  - download the archive file from the server and decompress/extract it
+  - replace each changed local file with the decompressed file
 - check if local files are now up-to-date. If somehow some files are still not up-to-date, try executing a repair patch
 - delete any obsolete local files
 - (*self patching*) create a *txt* file that holds basic commands for the self patcher to execute (like moving/deleting files)
