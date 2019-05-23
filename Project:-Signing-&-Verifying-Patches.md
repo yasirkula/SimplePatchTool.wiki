@@ -32,7 +32,7 @@ SecurityUtils.SignXMLsWithKeysInDirectory( project.GetXMLFiles( signVersionInfo,
 
 ![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window.png)
 
-Simply open the **Window-Simple Patch Tool** window, enter an empty directory's path and click **Sign XMLs**.
+Simply open the **Window-Simple Patch Tool** window, enter the project directory's path and click **Sign XMLs**.
 
 ## Verifying Patches
 
@@ -73,4 +73,4 @@ else
 
 ![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window.png)
 
-Simply open the **Window-Simple Patch Tool** window, enter an empty directory's path and click **Verify Signed XMLs**.
+Simply open the **Window-Simple Patch Tool** window, enter the project directory's path and click **Verify Signed XMLs**.
