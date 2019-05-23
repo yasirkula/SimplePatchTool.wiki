@@ -1,4 +1,4 @@
-# About Projects
+## About Projects
 
 A project is basically a directory that contains the following files and folders:
 
@@ -12,9 +12,9 @@ A project is basically a directory that contains the following files and folders
 
 `Other`: holds other utility files/folders. For example, it holds a *DownloadLinks.txt* file that can be used to quickly update the download links in the generated VersionInfo. If the project is created via the console app or the Unity plugin, there will also be an RSA key pair (*public.key* and *private.key*) that can be used to sign the generated VersionInfo and/or PatchInfo'es
 
-# Creating a Project
+## Creating a Project
 
-## [Via the console app](About-the-Console-App)
+### [Via the console app](About-the-Console-App)
 
 Use the `Patcher project_create` command. It takes the following arguments:
 
@@ -23,7 +23,7 @@ Use the `Patcher project_create` command. It takes the following arguments:
 
 **Example:** `Patcher project_create -projectRoot="C:\MyProject"`
 
-## Via Scripting API
+### Via Scripting API
 
 **Namespace:** SimplePatchToolCore
 
@@ -36,7 +36,7 @@ project.CreateProject();
 SecurityUtils.CreateRSAKeyPairInDirectory( project.utilitiesPath );
 ```
 
-## [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
 
 ![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window.png)
 
