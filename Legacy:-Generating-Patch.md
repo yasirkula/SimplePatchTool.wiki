@@ -1,4 +1,4 @@
-**NOTE:** [using projects](Creating-Patches-via-ProjectManager) is the easier and the recommended way of creating patches.
+**NOTE:** [using projects](Creating-Patches) is the easier and the recommended way of creating patches.
 
 ## [Via the console app](About-the-Console-App)
 
