@@ -15,12 +15,4 @@ Use the `Patcher generate_rsa_key_pair` command:
 
 **Example code:** [SimplePatchToolConsoleApp.Program.GenerateRSAKeyPair](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
 
-### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
-
-Open **Window-Simple Patch Tool** window and switch to the **SECURITY** tab:
-
-![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-security.png)
-
-Then, simply click the **Create RSA Key Pair** button and select a folder in which the RSA key pair will be generated.
-
 **NOTE:** the public key is usually embedded into the application (e.g. it can be stored in a string constant) but the private key must be stored in a safe location. If private key is compromised, then we can no longer assume that the xml files are signed by a trusted party.
