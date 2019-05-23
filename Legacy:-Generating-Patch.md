@@ -35,9 +35,9 @@ Use the `Patcher create` command. It takes the following arguments:
 
 `PatchCreator AddIgnoredPaths( IEnumerable<string> ignoredPaths )`: PatchCreator [ignores](Ignoring-Paths-in-Patches) the specified paths
 
-`PatchCreator CreateRepairPatch( bool value )`: sets whether or not a repair patch should be generated
+`PatchCreator CreateRepairPatch( bool value )`: sets whether or not a repair patch should be generated *(default: true)*
 
-`PatchCreator CreateInstallerPatch( bool value )`: sets whether or not an installer patch should be generated
+`PatchCreator CreateInstallerPatch( bool value )`: sets whether or not an installer patch should be generated *(default: true)*
 
 `PatchCreator CreateIncrementalPatch( bool value, string previousVersionRoot = null, int diffQuality = 3 )`: sets whether or not an incremental patch should be generated. If **value** is equal to *true*, a **previousVersionRoot** must be provided (which corresponds to the *prevRoot* argument mentioned in the [console app section](#via-the-console-app)). As **diffQuality** increases, produced incremental patch will be smaller but it will take more time to calculate the binary diff files. Note that increasing diffQuality will have no effect after some point (usually, higher values than the default value will produce the same binary diff file)
 
@@ -45,9 +45,9 @@ Use the `Patcher create` command. It takes the following arguments:
 
 `PatchCreator SetMaintenanceCheckURL( string maintenanceCheckURL )`: sets the *MaintenanceCheckURL* of the VersionInfo that will be generated
 
-`PatchCreator SetCompressionFormat( CompressionFormat repairPatch, CompressionFormat installerPatch, CompressionFormat incrementalPatch )`: corresponds to the compression settings mentioned in the [console app section](#via-the-console-app)
+`PatchCreator SetCompressionFormat( CompressionFormat repairPatch, CompressionFormat installerPatch, CompressionFormat incrementalPatch )`: corresponds to the compression settings mentioned in the [console app section](#via-the-console-app) *(default: LZMA)*
 
-`PatchCreator SilentMode( bool silent )`: sets whether or not PatchCreator should log anything
+`PatchCreator SilentMode( bool silent )`: sets whether or not PatchCreator should log anything *(default: false)*
 
 ### Executing PatchCreator
 
