@@ -1,4 +1,4 @@
-You need to fill the `Other\DownloadLinks.txt` file in your project diretory with the download links of your patch files. To do so, you can follow [this tutorial](Providing-Custom-Download-Links). Afterwards, you can apply these download links to your VersionInfo as follows:
+You need to fill the `Other\DownloadLinks.txt` file in your project diretory with the download links of your patch files. To do so, you can follow [this tutorial](Providing-Custom-Download-Links). Afterwards, you can update your VersionInfo with these download links as follows:
 
 ## [Via the console app](About-the-Console-App)
 
