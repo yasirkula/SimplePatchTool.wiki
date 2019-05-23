@@ -18,4 +18,4 @@ Then, you can sign & verify your patches with these keys:
 
 It is also possible to write your own functions to sign/encrypt and verify/decrypt your patches instead of using the built-in functions.
 
-SimplePatchTool doesn't need to know how you sign or encrypt these files, so feel free to use any code/application for this job. You just have to let SimplePatchTool know how to verify/decrypt your patches which can be achieved via the [*UseVersionInfoVerifier* and/or *UsePatchInfoVerifier* functions](Integrating-SimplePatchTool#configuring-simplepatchtool) of SimplePatchTool.
+SimplePatchTool doesn't need to know how you sign or encrypt these files, so feel free to use any code/application for this job. You just have to let SimplePatchTool know how to verify/decrypt your patches, which can be achieved via the [*UseVersionInfoVerifier* and/or *UsePatchInfoVerifier* functions](Integrating-SimplePatchTool#configuring-simplepatchtool) of SimplePatchTool.
