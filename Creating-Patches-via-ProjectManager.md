@@ -1,8 +1,8 @@
 A project is basically a directory that contains the following files and folders:
 
-`Settings.xml`: an XML file that is used to configure the patch creation process. There are settings for e.g. whether or not to create a repair patch, how to compress installer patches, ignored paths, BaseDownloadURL and etc.
+`Settings.xml`: an XML file that is used to configure the patch creation process, e.g. whether or not to create a repair patch, how to compress patches, ignored paths, BaseDownloadURL and etc.
 
-`Versions`: you need to put each version of your in a subdirectory of this directory. Subdirectory's name should be the same as the version's number. For example, if you have created the 1.0 version of your app, you should put its files inside `Versions\\1.0\\`. You don't need to delete a previous version's subdirectory, even after its patch is created
+`Versions`: you need to put each version of your app in a subdirectory of this folder. Subdirectory's name should be the same as the version's number. For example, if you have created the 1.0 version of your app, you should put its files inside `Versions\\1.0\\`. You don't need to delete a previous version's subdirectory, even after its patch is created
 
 `Output`: generated patch files will be stored in this directory
 
