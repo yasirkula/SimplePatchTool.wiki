@@ -19,9 +19,19 @@ To sign the `VersionInfo.info` file or a `{version1}__{version2}.info` file (i.e
 
 **Example code:** [SimplePatchToolConsoleApp.Program.SignXML](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
 
+### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+
+Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and switch to the **SECURITY** tab:
+
+![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-legacy-security.png)
+
+Fill in the *XML file* and *Private RSA Key* parameters (they correspond to the *xml* and *key* arguments mentioned in the [console app section](#via-the-console-app)) and click the **Sign XML** button.
+
 ## Verifying Patches
 
 To verify your VersionInfo and/or PatchInfo files while patching your application with SimplePatchTool, you need to register the `XMLSigner.VerifyXMLContents` function (see below) to SimplePatchTool (see *UseVersionInfoVerifier* and *UsePatchInfoVerifier* functions [here](Integrating-SimplePatchTool#configuring-simplepatchtool)). Which means that you need to embed your public RSA key into your application (you can store it in a public string constant, for example).
+
+You are recommended to verify your XML files' signatures beforehand using one of the following methods to see if they were signed properly:
 
 ### [Via the console app](About-the-Console-App)
 
@@ -41,3 +51,11 @@ To test whether or not an xml file is signed successfully, use the `Patcher veri
 `static bool XMLSigner.VerifyXMLContents( string xml, string rsaPublicKey )`: verifies the signature of a raw xml string with the provided public RSA key (in raw string format)
 
 **Example code:** [SimplePatchToolConsoleApp.Program.VerifyXML](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
+
+### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+
+Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and switch to the **SECURITY** tab:
+
+![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-legacy-security.png)
+
+Fill in the *XML file* and *Public RSA Key* parameters (they correspond to the *xml* and *key* arguments mentioned in the [console app section](#via-the-console-app-1)) and click the **Verify XML** button.
