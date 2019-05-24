@@ -1,8 +1,22 @@
 To create a patch for e.g. version 1.1.0 of your app, you should create a new subdirectory inside the project's *Versions* directory named `1.1.0` and copy/move your app's files and folders inside this subdirectory.
 
-If you'd like to customize how your patch will be created, now is the time to edit your project's *Settings.xml*. Then, you can create the patch as follows:
+If you'd like to customize how your patch will be created, now is the time to edit your project's *Settings.xml*:
 
-**NOTE:** after generating a patch, the patch files will be located inside the project's *Output* directory.
+- **CreateRepairPatch:** sets whether or not a repair patch should be generated
+- **CreateInstallerPatch:** sets whether or not an installer patch should be generated
+- **CreateIncrementalPatch:** sets whether or not an incremental patch should be generated. If there are only one versions in the *Versions* directory, then no incremental patch will be generated regardless of this setting
+- **CreateIncrementalPatchesFromEachPreviousVersionToNewVersion:** assume there are 3 versions in the *Versions* directory: `0.8`, `0.9` and `1.0`. If this value is set to *true*, then incremental patches for both `0.8->1.0` and `0.9->1.0` will be generated. Otherwise, only the `0.9->1.0` incremental patch will be generated. Please note that if *CreateIncrementalPatch* is set to *false*, then no incremental patches will be generated regardless of this setting
+- **BinaryDiffQuality:** as this value increases, produced incremental patches will be smaller but it will take more time to calculate the binary diff files. Note that increasing this value will have no effect after some point (usually, higher values than the default value will produce the same binary diff file)
+- **CompressionFormatRepairPatch:** the compression algorithm used to compress the repair patch files (*LZMA*, *GZIP* or *NONE*)
+- **CompressionFormatInstallerPatch:** the compression algorithm used to compress the installer patch files (*LZMA*, *GZIP* or *NONE*)
+- **CompressionFormatIncrementalPatch:** the compression algorithm used to compress the incremental patch files (*LZMA*, *GZIP* or *NONE*)
+- **BaseDownloadURL:** automatically sets the `<BaseDownloadURL>` of the generated VersionInfo. For more information, please see [Updating Download Links in VersionInfo](Updating-Download-Links-in-VersionInfo#a-using-basedownloadurl)
+- **MaintenanceCheckURL:** automatically sets the `<MaintenanceCheckURL>` of the generated VersionInfo. For more information, please see [Checking For Maintenance](Checking-For-Maintenance)
+- **IgnoredPaths:** the paths that [SimplePatchTool will ignore](Ignoring-Paths-in-Patches)
+- **IsSelfPatchingApp:** if set to *true*, contents of the *SelfPatcher* directory of the project will automatically be copied to the latest version's subdirectory before generating the patch. So, if your app is a self patching app, you can copy the self patcher executable with any of its dependencies inside the *SelfPatcher* directory and it will automatically be copied to your versions. Then, at runtime, you can fetch the path of that self patcher executable via `PatchUtils.GetDefaultSelfPatcherExecutablePath("SelfPatcher.exe")`. If the *SelfPatcher* directory is empty, then this setting will have no effect
+- **Name:** a unique name for your SimplePatchTool project. This name is used in several key locations, so give it a meaningful name with low collision chance and try not to change it after releasing the first version of your app. Name can contain only English letters and numbers
+
+You can now generate the patch using one of the following methods. Note that after generating a patch, the patch files (including *VersionInfo.info*) will be located inside the project's *Output* directory.
 
 ## [Via the console app](About-the-Console-App)
 
