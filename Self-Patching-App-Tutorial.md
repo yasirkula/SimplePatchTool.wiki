@@ -36,7 +36,7 @@ namespace SPTSelfPatchingAppDemo
 				WaitForPatcher( patcher );
 
 				if( patcher.Result == PatchResult.AlreadyUpToDate )
-					Console.WriteLine( "App is already up-to-date!" );
+					Console.WriteLine( "App is up-to-date!" );
 				else if( patcher.Result == PatchResult.Failed )
 					Console.WriteLine( "Operation failed..." );
 				else
