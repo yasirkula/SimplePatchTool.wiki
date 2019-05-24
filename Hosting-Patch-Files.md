@@ -1,20 +1,20 @@
-With SimplePatchTool, you can host your patch files virtually anywhere you want as long as clients can access to those files. This tutorial assumes that the patch files (*RepairPatch*, *IncrementalPatch*, *InstallerPatch* directories and *VersionInfo.info*) are stored in a directory called *PatchFiles* on your computer.
+With SimplePatchTool, you can host your patch files virtually anywhere you want as long as clients can access to those files. This tutorial assumes that the patch files (*RepairPatch*, *IncrementalPatch*, *InstallerPatch* directories and *VersionInfo.info*) are stored in a directory called *Output* on your computer.
 
 ## A. Google Drive™
 
 1. *(first time only)* create an empty directory on your Drive (let's say *PatchFilesServer*)
 2. *(first time only)* right click the *PatchFilesServer* directory and select "*Get shareable link*" to make this directory public
-3. drag&drop the contents of *PatchFiles* directory into the *PatchFilesServer* directory
+3. drag&drop the contents of *Output* directory into the *PatchFilesServer* directory
 
 ## B. Dropbox™
 
 1. *(first time only)* create an empty directory on your Dropbox (let's say *PatchFilesServer*)
-2. drag&drop the contents of *PatchFiles* directory into the *PatchFilesServer* directory
+2. drag&drop the contents of *Output* directory into the *PatchFilesServer* directory
 
 ## C. Custom Server
 
 1. *(first time only)* create an empty directory on your server (let's say *PatchFilesServer*)
-2. upload the contents of *PatchFiles* directory into the *PatchFilesServer* directory
+2. upload the contents of *Output* directory into the *PatchFilesServer* directory
 3. make sure that *PatchFilesServer* and its contents (recursive) are public
 
 ## Example Directory Structure
