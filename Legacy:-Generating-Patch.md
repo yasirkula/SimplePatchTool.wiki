@@ -81,3 +81,13 @@ Be aware that any expensive operations performed in these callbacks will block t
 `PatchResult Result { get; }`: returns *PatchResult.Success* if patch is created successfully, *PatchResult.Failed* otherwise. Its value should be checked after *IsRunning* returns *false*
 
 **Example code:** [SimplePatchToolConsoleApp.Program.CreatePatch](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
+
+### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+
+Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and switch to the **CREATE** tab:
+
+![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-legacy-create.png)
+
+These parameters correspond to the *root*, *prevRoot*, *out*, *name* and *version* arguments mentioned in the [console app section](#via-the-console-app). Instead of providing the [ignored paths](Ignoring-Paths-in-Patches) via a text file, you should enter them directly to the *Ignored paths* field. By default, `*output_log.txt` is ignored, which is the log file that Unity automatically generates.
+
+Clicking the **Create Patch** button starts generating the patch asynchronously, whereas the **Generate Console Command** button outputs a console command that can be used to generate the patch [via the console app](#via-the-console-app).
