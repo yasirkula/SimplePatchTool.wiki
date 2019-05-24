@@ -2,6 +2,8 @@ To create a patch for e.g. version 1.1.0 of your app, you should create a new su
 
 If you'd like to customize how your patch will be created, now is the time to edit your project's *Settings.xml*. Then, you can create the patch as follows:
 
+**NOTE:** after generating a patch, the patch files will be located inside the project's *Output* directory.
+
 ## [Via the console app](About-the-Console-App)
 
 Use the `Patcher project_generate_patch` command. It takes the following arguments:
