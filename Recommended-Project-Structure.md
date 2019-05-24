@@ -5,22 +5,26 @@
 So, here's how your builds should be structured:
 
 ```
-Builds/
-├── Launcher/
-│   ├── Version1/
+LauncherProject/
+├── Versions/
+│   ├── 1.0/
 │   │   ├── ...Launcher files and directories (v1)...
 │   │   └── SPPatcher/
 │   │       └── ...Self patcher executable files and directories...
-│   └── Version2/
+│   └── 2.0/
 │       ├── ...Launcher files and directories (v2)...
 │       └── SPPatcher/
 │           └── ...Self patcher executable files and directories...
-└── MainApp/
-    ├── Version1/
+└── SelfPatcher/ // If you are using ProjectManager to generate patches, SPPatcher directory will automatically be created for each version using the contents of this directory
+    └── ...Self patcher executable files and directories...
+
+MainAppProject/
+└── Versions/
+    ├── 1.0/
     │   └── ...Main app files and directories (v1)...
-    ├── Version2/
+    ├── 2.0/
     │   └── ...Main app files and directories (v2)...
-    └── Version3/
+    └── 3.0/
         └── ...Main app files and directories (v3)...
 ```
 
