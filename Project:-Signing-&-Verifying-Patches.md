@@ -33,7 +33,9 @@ Simply open the **Window-Simple Patch Tool** window, enter the project directory
 
 ## Verifying Patches
 
-You are recommended to verify your XML files' signatures to see if they were signed properly before using them.
+To verify your VersionInfo and/or PatchInfo files while patching your application with SimplePatchTool, you need to register the `XMLSigner.VerifyXMLContents(string xml, string rsaPublicKey)` function to SimplePatchTool (see *UseVersionInfoVerifier* and *UsePatchInfoVerifier* functions [here](Integrating-SimplePatchTool#configuring-simplepatchtool)). Which means that you need to embed your public RSA key into your application (you can store it in a public string constant, for example). The public RSA key is located at `Other\public.key` in your project directory.
+
+You are recommended to verify your XML files' signatures beforehand using one of the following methods to see if they were signed properly:
 
 ### [Via the console app](About-the-Console-App)
 
@@ -65,8 +67,6 @@ if( !SecurityUtils.VerifyXMLsWithKeysInDirectory( project.GetXMLFiles( verifyVer
 else
 	Console.WriteLine( "All XMLs are verified..." );
 ```
-
-**NOTE:** to actually verify your VersionInfo and/or PatchInfo files while patching your application with SimplePatchTool, you need to register the `XMLSigner.VerifyXMLContents(string xml, string rsaPublicKey)` function to SimplePatchTool (see *UseVersionInfoVerifier* and *UsePatchInfoVerifier* functions [here](Integrating-SimplePatchTool#configuring-simplepatchtool)). Which means that you need to embed your public RSA key into your application (you can store it in a public string constant, for example). The public RSA key is located at `Other\public.key` in your project directory.
 
 ### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
 
