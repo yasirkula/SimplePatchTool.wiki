@@ -28,7 +28,7 @@ Use the `Patcher update_links` command:
 
 ### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
 
-Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and and switch to the **UPDATE** tab:
+Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and switch to the **UPDATE** tab:
 
 ![unity-update-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-legacy-update.png)
 
