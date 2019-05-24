@@ -35,9 +35,9 @@ PatchFilesServerNew/
 8. Great! Now your users will be able to update their apps from version 0.9 to version 1.0 which has the up-to-date version of SimplePatchTool integrated
 9. You can get rid of the old version of SimplePatchTool now, we won't be using that old console app/Unity plugin anymore
 10. Remember that version 1.0 of your app fetches VersionInfo from `PatchFilesServerNew/VersionInfo.info`? We shouldn't leave that VersionInfo blank because then SimplePatchTool in version 1.0 of your app will complain about VersionInfo being empty. To fill that VersionInfo, we'll create a new patch with the new version of SimplePatchTool:
-   - simply create a new patch for the 1.0 version of your app, but this time using the new version of SimplePatchTool instead of the old version (so, use the latest version of the console app or the Unity plugin)
-   - upload the patch files to `PatchFilesServerNew`
-   - update the VersionInfo at `PatchFilesServerNew/VersionInfo.info`
+    - simply create a new patch for the 1.0 version of your app, but this time using the new version of SimplePatchTool instead of the old version (so, use the latest version of the console app or the Unity plugin)
+    - upload the patch files to `PatchFilesServerNew`
+    - update the VersionInfo at `PatchFilesServerNew/VersionInfo.info`
 
 ```
 PatchFilesServer/
