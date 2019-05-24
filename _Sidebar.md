@@ -20,6 +20,7 @@
 **Extras**
 
 - [Glossary](Glossary)
+- [About Backwards Compatibility](About-Backwards-Compatibility)
 - [About the Console App](About-the-Console-App)
 - [Creating Self Patcher Executable](Creating-Self-Patcher-Executable)
 - [Testing Patches](Testing-Patches)
