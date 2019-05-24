@@ -17,6 +17,7 @@ namespace SPTSelfPatchingAppDemo
 	{
 		private const int VERSION = 1;
 		private const string VERSION_INFO_URL = "SEE: https://github.com/yasirkula/SimplePatchTool/wiki/Generating-versionInfoURL";
+		private const string SELF_PATCHER_EXECUTABLE = "SelfPatcher.exe";
 
 		static void Main( string[] args )
 		{
@@ -65,9 +66,7 @@ namespace SPTSelfPatchingAppDemo
 					Console.WriteLine( "App will restart itself to finalize the update. Hit Enter to proceed..." );
 					Console.ReadLine();
 
-					string rootPath = Path.GetDirectoryName( PatchUtils.GetCurrentExecutablePath() );
-					string selfPatcherPath = Path.Combine( PatchParameters.SELF_PATCHER_DIRECTORY, "SelfPatcher.exe" );
-					if( !patcher.ApplySelfPatch( Path.Combine( rootPath, selfPatcherPath ), PatchUtils.GetCurrentExecutablePath() ) )
+					if( !patcher.ApplySelfPatch( PatchUtils.GetDefaultSelfPatcherExecutablePath( SELF_PATCHER_EXECUTABLE ), PatchUtils.GetCurrentExecutablePath() ) )
 					{
 						Console.WriteLine( "Something went wrong" );
 						FetchLogs( patcher );
@@ -112,6 +111,7 @@ namespace SPTSelfPatchingAppDemo
 - follow [these steps](Generating-versionInfoURL) and paste VersionInfo's url to the **VERSION_INFO_URL** constant
 - [create a project](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Create)
 - as this console app uses self patching, we need a self patcher executable: [create a self patcher executable](Creating-Self-Patcher-Executable) and put it inside the *SelfPatcher* directory of the project
+- enter the name of the self patcher executable to the **SELF_PATCHER_EXECUTABLE** constant
 - create a subdirectory called `1.0` inside the *Versions* directory of the project
 - build the console app and move the generated executables and libraries into the `1.0` subdirectory
 - follow [these steps](Creating-Patches#a-using-projectmanager-recommended) to create a patch, upload it to the server, update download links in VersionInfo and etc.
