@@ -1,8 +1,8 @@
 In this tutorial, you will see how to add self patching support to a simple console app. This process can easily be applied to a GUI-based app, as well.
 
-**Video tutorial:** https://www.youtube.com/watch?v=YUwgsfYQKFo
+~~**Video tutorial:** https://www.youtube.com/watch?v=YUwgsfYQKFo~~
 
-- create a console app project and add **SimplePatchToolCore.dll** as reference to it
+- create a console app project and add [SimplePatchTool.dll](https://github.com/yasirkula/SimplePatchTool/tree/master/Extras/lib) as reference to it
 - change *Program.cs* as following:
 
 ```csharp
@@ -18,19 +18,20 @@ namespace SPTSelfPatchingAppDemo
 		private const int VERSION = 1;
 		private const string VERSION_INFO_URL = "SEE: https://github.com/yasirkula/SimplePatchTool/wiki/Generating-versionInfoURL";
 
-		private static readonly string SELF_PATCHER_PATH = string.Concat( "SPPatcher", Path.DirectorySeparatorChar, "SelfPatcher.exe" );
-
 		static void Main( string[] args )
 		{
 			Console.WriteLine( "VERSION: " + VERSION );
 			Console.WriteLine( "Checking for updates..." );
 
 			SimplePatchTool patcher = new SimplePatchTool( Path.GetDirectoryName( PatchUtils.GetCurrentExecutablePath() ), VERSION_INFO_URL );
-			patcher.UseRepairPatch( true ).UseIncrementalPatch( true ).LogProgress( true );
+			CheckForUpdates( patcher );
 
-			if( !patcher.CheckForUpdates( false ) ) // false: each file is checked one-by-one to see if the app is up-to-date
-				Console.WriteLine( "Looks like SimplePatchTool is busy (SimplePatchTool.IsRunning)" );
-			else
+			Console.ReadLine();
+		}
+
+		private static void CheckForUpdates( SimplePatchTool patcher )
+		{
+			if( patcher.CheckForUpdates( false ) ) // false: each file is checked one-by-one to see if the app is up-to-date
 			{
 				WaitForPatcher( patcher );
 
@@ -42,34 +43,39 @@ namespace SPTSelfPatchingAppDemo
 				{
 					Console.WriteLine( "An update is available! Proceed? (y/n)" );
 					if( Console.ReadLine().ToLowerInvariant() == "y" )
+						ApplyPatch( patcher );
+				}
+			}
+			else
+				Console.WriteLine( "Looks like SimplePatchTool is busy (SimplePatchTool.IsRunning)" );
+		}
+
+		private static void ApplyPatch( SimplePatchTool patcher )
+		{
+			if( patcher.Run( true ) ) // true: self patching
+			{
+				WaitForPatcher( patcher );
+
+				if( patcher.Result == PatchResult.AlreadyUpToDate )
+					Console.WriteLine( "App is already up-to-date!" );
+				else if( patcher.Result == PatchResult.Failed )
+					Console.WriteLine( "Operation failed..." );
+				else
+				{
+					Console.WriteLine( "App will restart itself to finalize the update. Hit Enter to proceed..." );
+					Console.ReadLine();
+
+					string rootPath = Path.GetDirectoryName( PatchUtils.GetCurrentExecutablePath() );
+					string selfPatcherPath = Path.Combine( PatchParameters.SELF_PATCHER_DIRECTORY, "SelfPatcher.exe" );
+					if( !patcher.ApplySelfPatch( Path.Combine( rootPath, selfPatcherPath ), PatchUtils.GetCurrentExecutablePath() ) )
 					{
-						if( !patcher.Run( true ) ) // true: self patching
-							Console.WriteLine( "Looks like SimplePatchTool is busy (SimplePatchTool.IsRunning)" );
-						else
-						{
-							WaitForPatcher( patcher );
-
-							if( patcher.Result == PatchResult.AlreadyUpToDate )
-								Console.WriteLine( "App is already up-to-date!" );
-							else if( patcher.Result == PatchResult.Failed )
-								Console.WriteLine( "Operation failed..." );
-							else
-							{
-								Console.WriteLine( "App will restart itself to finalize the update. Hit Enter to proceed..." );
-								Console.ReadLine();
-
-								if( !patcher.ApplySelfPatch( Path.Combine( Path.GetDirectoryName( PatchUtils.GetCurrentExecutablePath() ), SELF_PATCHER_PATH ), PatchUtils.GetCurrentExecutablePath() ) )
-								{
-									FetchLogs( patcher );
-									Console.WriteLine( "Something went wrong" );
-								}
-							}
-						}
+						Console.WriteLine( "Something went wrong" );
+						FetchLogs( patcher );
 					}
 				}
 			}
-
-			Console.ReadLine();
+			else
+				Console.WriteLine( "Looks like SimplePatchTool is busy (SimplePatchTool.IsRunning)" );
 		}
 
 		private static void WaitForPatcher( SimplePatchTool patcher )
@@ -104,13 +110,12 @@ namespace SPTSelfPatchingAppDemo
 ```
 
 - follow [these steps](Generating-versionInfoURL) and paste VersionInfo's url to the **VERSION_INFO_URL** constant
-- decide on where you'd like to put the self patcher executable at and fill **SELF_PATCHER_PATH** accordingly. The default and [the recommended way](Recommended-Project-Structure) is to put it inside a subdirectory called *SPPatcher*
-- build the project and move the generated executables and libraries to an empty directory (let's say *Build1*)
-- [create a self patcher executable](Creating-Self-Patcher-Executable) and put it inside an empty subdirectory called *SPPatcher* inside *Build1* (if you changed the value of *SELF_PATCHER_PATH*, then rename the subdirectory accordingly)
-- [create a patch using the *Build1* directory as **-root** path](Creating-Patches#1-creating-a-patch)
-- don't forget to complete the [After Creating a New Patch](Creating-Patches#2-after-creating-a-new-patch) part
-- now, increment the value of **VERSION**, rebuild the project and move the files to another empty directory (let's say *Build2*)
-- copy&paste the *SPPatcher* subdirectory from *Build1* to *Build2*
-- [create a patch using *Build2* as **-root** path and *Build1* as **-prevRoot** path while also increasing the value of **-version**](Creating-Patches#1-creating-a-patch)
-- if you get an error message like `ERROR: directory ... is not empty` while creating the patch, make sure to point the **-out** path to an empty directory
-- if you now launch the executable inside *Build1*, you'll see that it'll detect the update and prompt you to update itself to the latest version
+- [create a project](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Create)
+- as this console app uses self patching, we need a self patcher executable: [create a self patcher executable](Creating-Self-Patcher-Executable) and put it inside the *SelfPatcher* directory of the project
+- create a subdirectory called `1.0` inside the *Versions* directory of the project
+- build the console app and move the generated executables and libraries into the `1.0` subdirectory
+- follow [these steps](Creating-Patches#a-using-projectmanager-recommended) to create a patch, upload it to the server, update download links in VersionInfo and etc.
+- you've created your first patch, great! We should now create a second patch to test the patcher. First, make some changes to the console app (e.g. increment the value of **VERSION**)
+- rebuild the console app and move its files to another subdirectory called `1.1` inside the *Versions* directory of the project
+- create another patch following [these steps](Creating-Patches#a-using-projectmanager-recommended)
+- if you launch the 1.0 version of your console app now, you'll see that it'll detect the 1.1 update and prompt you to update itself to that version, well done!
