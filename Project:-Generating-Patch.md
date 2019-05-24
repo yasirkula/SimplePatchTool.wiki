@@ -16,7 +16,7 @@ If you'd like to customize how your patch will be created, now is the time to ed
 - **IsSelfPatchingApp:** if set to *true*, contents of the project's *SelfPatcher* directory will automatically be copied to the latest version's subdirectory before generating the patch. So, if your app is a self patching app, you can copy the self patcher executable with any of its dependencies inside the *SelfPatcher* directory and it will automatically be copied to your versions. Then, at runtime, you can fetch the path of that self patcher executable via `PatchUtils.GetDefaultSelfPatcherExecutablePath("SelfPatcher.exe")`. If the *SelfPatcher* directory is empty, then this setting will have no effect
 - **Name:** a unique name for your SimplePatchTool project. This name is used in several key locations, so give it a meaningful name with low collision chance and try not to change it after releasing the first version of your app. Name can contain only English letters and numbers
 
-You can now generate the patch using one of the following methods. Note that after generating a patch, the patch files (including *VersionInfo.info*) will be located inside the project's *Output* directory.
+You can now generate the patch using one of the following methods, the generated patch files (including *VersionInfo.info*) will be located inside the project's *Output* directory:
 
 ## [Via the console app](About-the-Console-App)
 
