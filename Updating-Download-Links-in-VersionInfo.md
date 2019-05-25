@@ -12,4 +12,4 @@ If you provide a `<BaseDownloadURL>` (e.g. `<BaseDownloadURL>http://myserver.com
 
 ## B. Providing Custom Download Links
 
-See [Providing Custom Download Links](Providing-Custom-Download-Links).
+If you are hosting your patch files on a server that doesn't support BaseDownloadURL (like Google Drive™ or Dropbox™), please see [Providing Custom Download Links](Providing-Custom-Download-Links).
