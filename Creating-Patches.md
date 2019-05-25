@@ -4,6 +4,8 @@ There are two ways to create patches:
 
 ## A. Using ProjectManager (recommended)
 
+*If you were using the legacy method to create patches, you can easily [migrate to ProjectManager](Migrating-to-ProjectManager).*
+
 1. [Create a project](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Create) (if you haven't already done so)
 2. [Generate the patch](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Generating-Patch)
 3. [upload the patch files to the server of your choice](Hosting-Patch-Files)
