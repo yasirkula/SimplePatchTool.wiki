@@ -17,6 +17,8 @@ With SimplePatchTool, you can host your patch files virtually anywhere you want 
 2. upload the contents of *Output* directory into the *PatchFilesServer* directory
 3. make sure that *PatchFilesServer* and its contents (recursive) are public
 
+**NOTE:** if you are using FileZilla to upload your files to the server, open `FTP: File Types` settings and make sure that the following file extensions are transferred in *Binary* mode and not in *ASCII* mode (the same may apply to other FTP applications, as well): [.patch](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Utilities/PatchParameters.cs), [.info](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Utilities/PatchParameters.cs), [.lzdat](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Utilities/PatchParameters.cs)
+
 ## Example Directory Structure
 
 After following this tutorial, patch files on your server should be organized similar to this:
