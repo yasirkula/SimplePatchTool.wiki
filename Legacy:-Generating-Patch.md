@@ -2,6 +2,8 @@
 
 ## [Via the console app](About-the-Console-App)
 
+<details><summary><i>Click here to show/hide</i></summary><p>
+
 Use the `Patcher create` command. It takes the following arguments:
 
 - **root:** path of the up-to-date (latest) version of your application
@@ -18,8 +20,11 @@ Use the `Patcher create` command. It takes the following arguments:
 - **silent:** (*optional*)(**_flag_**) progress will not be logged to the console
 
 **Example:** `Patcher create -root="C:\App v1.1" -prevRoot="C:\App v1.0" -version="1.1" -out="C:\Users\USERNAME\Desktop\PatchFiles" -name="MyProjectName"`
+</p></details>
 
 ## Via Scripting API
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 **Namespace:** SimplePatchToolCore
 
@@ -83,8 +88,11 @@ Be aware that any expensive operations performed in these callbacks will block t
 `PatchResult Result { get; }`: returns *PatchResult.Success* if patch is created successfully, *PatchResult.Failed* otherwise. Its value should be checked after *IsRunning* returns *false*
 
 **Example code:** [SimplePatchToolConsoleApp.Program.CreatePatch](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
+</p></details>
 
 ## [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and switch to the **CREATE** tab:
 
@@ -93,3 +101,4 @@ Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** butto
 These parameters correspond to the *root*, *prevRoot*, *out*, *name* and *version* arguments mentioned in the [console app section](#via-the-console-app). Instead of providing the [ignored paths](Ignoring-Paths-in-Patches) via a text file, you should enter them directly to the *Ignored paths* field. By default, `*output_log.txt` is ignored, which is the log file that Unity automatically generates.
 
 Clicking the **Create Patch** button starts generating the patch asynchronously, whereas the **Generate Console Command** button outputs a console command that can be used to generate the patch [via the console app](#via-the-console-app).
+</p></details>
