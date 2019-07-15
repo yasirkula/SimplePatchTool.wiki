@@ -57,15 +57,16 @@ Use the `Patcher create` command. It takes the following arguments:
 
 There are two ways to fetch PatchCreator's progress: 
 
-- **1. Calling the following methods and properties manually from time to time**
+<details><summary><b>1. Calling the following methods and properties manually from time to time</b></summary><p>
  
 `string FetchLog()`: fetches the next log that PatchCreator has generated. Returns *null*, if there is no log in the queue
 
 `void Cancel()`: cancels the operation
 
 `bool IsRunning { get; }`: returns *true* if PatchCreator is currently running
+</p></details>
 
-- **2. Using a PatchCreator.IListener object**
+<details><summary><b>2. Using a PatchCreator.IListener object</b></summary><p>
 
 You can register a listener to PatchCreator using the `SetListener` function. This listener will receive the following callbacks:
 
@@ -75,6 +76,7 @@ void Finished(); // PatchCreator finished running
 ```
 
 Be aware that any expensive operations performed in these callbacks will block the PatchCreator's thread.
+</p></details>
 
 ### Fetching the result of the operation
 
@@ -82,7 +84,7 @@ Be aware that any expensive operations performed in these callbacks will block t
 
 **Example code:** [SimplePatchToolConsoleApp.Program.CreatePatch](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
 
-### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+## [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
 
 Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and switch to the **CREATE** tab:
 
