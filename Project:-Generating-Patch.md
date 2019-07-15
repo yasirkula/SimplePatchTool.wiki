@@ -47,15 +47,16 @@ Use the `Patcher project_generate_patch` command. It takes the following argumen
 
 There are two ways to fetch ProjectManager's progress: 
 
-- **1. Calling the following methods and properties manually from time to time**
+<details><summary><b>1. Calling the following methods and properties manually from time to time</b></summary><p>
  
 `string FetchLog()`: fetches the next log that ProjectManager has generated. Returns *null*, if there is no log in the queue
 
 `void Cancel()`: cancels the operation
 
 `bool IsRunning { get; }`: returns *true* if ProjectManager is currently running
+</p></details>
 
-- **2. Using a ProjectManager.IListener object**
+<details><summary><b>2. Using a ProjectManager.IListener object</b></summary><p>
 
 You can register a listener to ProjectManager using the `SetListener` function. This listener will receive the following callbacks:
 
@@ -65,6 +66,7 @@ void Finished(); // ProjectManager finished running
 ```
 
 Be aware that any expensive operations performed in these callbacks will block the ProjectManager's thread.
+</p></details>
 
 ### Fetching the result of the operation
 
