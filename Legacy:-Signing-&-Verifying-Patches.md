@@ -1,8 +1,10 @@
 ## Signing Patches
 
-**IMPORTANT:** if you change the contents of an xml file after signing it, you have to sign it again. Otherwise, the signature will no longer be valid.
+**IMPORTANT:** after signing an XML file, changing even a single letter in that file will invalidate its signature. Thus, if you change your VersionInfo and/or PatchInfo'es after signing them, you need to sign them again.
 
 ### [Via the console app](About-the-Console-App)
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 To sign the `VersionInfo.info` file or a `{version1}__{version2}.info` file (i.e. *PatchInfo* file), use the `Patcher sign_xml` command:
 
@@ -10,22 +12,29 @@ To sign the `VersionInfo.info` file or a `{version1}__{version2}.info` file (i.e
 - **key:** path of the **private** RSA key
 
 **Example:** `Patcher sign_xml -xml="C:\Users\USERNAME\Desktop\PatchFiles\VersionInfo.info" -key="C:\Users\USERNAME\Desktop\RSA_private"`
+</p></details>
 
 ### Via Scripting API
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 **Namespace:** SimplePatchToolSecurity
 
 `static void XMLSigner.SignXMLFile( string xmlPath, string rsaPrivateKey )`: signs an xml file with the provided private RSA key. Note that **rsaPrivateKey** should hold the contents of the private key as a raw string (i.e. don't pass the path of the key here)
 
 **Example code:** [SimplePatchToolConsoleApp.Program.SignXML](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
+</p></details>
 
 ### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and switch to the **SECURITY** tab:
 
 ![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-legacy-security.png)
 
 Fill in the *XML file* and *Private RSA Key* parameters (they correspond to the *xml* and *key* arguments mentioned in the [console app section](#via-the-console-app)) and click the **Sign XML** button.
+</p></details>
 
 ## Verifying Patches
 
@@ -35,14 +44,19 @@ You are recommended to verify your XML files' signatures beforehand using one of
 
 ### [Via the console app](About-the-Console-App)
 
+<details><summary><i>Click here to show/hide</i></summary><p>
+
 To test whether or not an xml file is signed successfully, use the `Patcher verify_xml` command:
 
 - **xml:** path of the signed xml file
 - **key:** path of the **public** RSA key
 
 **Example:** `Patcher verify_xml -xml="C:\Users\USERNAME\Desktop\PatchFiles\VersionInfo.info" -key="C:\Users\USERNAME\Desktop\RSA_public"`
+</p></details>
 
 ### Via Scripting API
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 **Namespace:** SimplePatchToolSecurity
 
@@ -51,11 +65,15 @@ To test whether or not an xml file is signed successfully, use the `Patcher veri
 `static bool XMLSigner.VerifyXMLContents( string xml, string rsaPublicKey )`: verifies the signature of a raw xml string with the provided public RSA key (in raw string format)
 
 **Example code:** [SimplePatchToolConsoleApp.Program.VerifyXML](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
+</p></details>
 
 ### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and switch to the **SECURITY** tab:
 
 ![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-legacy-security.png)
 
 Fill in the *XML file* and *Public RSA Key* parameters (they correspond to the *xml* and *key* arguments mentioned in the [console app section](#via-the-console-app-1)) and click the **Verify XML** button.
+</p></details>
