@@ -24,7 +24,7 @@ There are two ways to create patches:
 1. If this is a self patching app, [create a self patcher executable](Creating-Self-Patcher-Executable) and put its files inside a subdirectory called *SPPatcher* in your application directory
 2. [Generate the patch](https://github.com/yasirkula/SimplePatchTool/wiki/Legacy:-Generating-Patch)
 3. if your previous patch had any `<IncrementalPatch>`es in its VersionInfo, copy them to the newest VersionInfo
-4. [upload the patch files to the server of your choice](Hosting-Patch-Files/d95aaef376063777ea5e6911d875e890eb7ce935)
+4. [upload the patch files to the server of your choice](Hosting-Patch-Files)
 5. [update the download links in VersionInfo](Updating-Download-Links-in-VersionInfo)
 6. update the *VersionInfo.info* [on your server](Generating-versionInfoURL)
 </p></details>
