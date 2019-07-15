@@ -1,8 +1,10 @@
-**NOTE:** after signing an XML file, changing even a single letter in that file will invalidate its signature. Thus, if you change your VersionInfo and/or PatchInfo'es after signing them, you need to sign them again.
-
 ## Signing Patches
 
+**IMPORTANT:** after signing an XML file, changing even a single letter in that file will invalidate its signature. Thus, if you change your VersionInfo and/or PatchInfo'es after signing them, you need to sign them again.
+
 ### [Via the console app](About-the-Console-App)
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 Use the `Patcher project_sign_xmls` command. It takes the following arguments:
 
@@ -12,8 +14,11 @@ Use the `Patcher project_sign_xmls` command. It takes the following arguments:
 - **silent:** (*optional*)(**_flag_**) progress will not be logged to the console
 
 **Example:** `Patcher project_sign_xmls -projectRoot="C:\MyProject"`
+</p></details>
 
 ### Via Scripting API
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 **Namespace:** SimplePatchToolCore and SimplePatchToolSecurity
 
@@ -24,12 +29,16 @@ bool signPatchInfos = true;
 ProjectManager project = new ProjectManager( projectRoot );
 SecurityUtils.SignXMLsWithKeysInDirectory( project.GetXMLFiles( signVersionInfo, signPatchInfos ), project.utilitiesPath );
 ```
+</p></details>
 
 ### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 ![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window.png)
 
 Simply open the **Window-Simple Patch Tool** window, enter the project directory's path and click **Sign XMLs**.
+</p></details>
 
 ## Verifying Patches
 
@@ -39,6 +48,8 @@ You are recommended to verify your XML files' signatures beforehand using one of
 
 ### [Via the console app](About-the-Console-App)
 
+<details><summary><i>Click here to show/hide</i></summary><p>
+
 Use the `Patcher project_verify_xmls` command. It takes the following arguments:
 
 - **projectRoot:** path of the project's directory
@@ -47,8 +58,11 @@ Use the `Patcher project_verify_xmls` command. It takes the following arguments:
 - **silent:** (*optional*)(**_flag_**) progress will not be logged to the console
 
 **Example:** `Patcher project_verify_xmls -projectRoot="C:\MyProject"`
+</p></details>
 
 ### Via Scripting API
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 **Namespace:** SimplePatchToolCore and SimplePatchToolSecurity
 
@@ -67,9 +81,13 @@ if( !SecurityUtils.VerifyXMLsWithKeysInDirectory( project.GetXMLFiles( verifyVer
 else
 	Console.WriteLine( "All XMLs are verified..." );
 ```
+</p></details>
 
 ### [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 ![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window.png)
 
 Simply open the **Window-Simple Patch Tool** window, enter the project directory's path and click **Verify Signed XMLs**.
+</p></details>
