@@ -6,4 +6,5 @@ This guide assumes that you're planning to continue with the LZMA compression me
 4. Open the project's *Settings.xml* and change change its **Name** property to match {PROJECT_NAME}
 5. If you had any incremental patches, create a subdirectory called *IncrementalPatch* inside the *Output* folder of the project and copy these incremental patches there
 6. Copy your latest *VersionInfo.info* to the *Output* folder of the project
-7. All done! Now you can continue [creating your patches via this project](Creating-Patches#a-using-projectmanager-recommended) (I've updated [all the tutorials](https://github.com/yasirkula/SimplePatchTool/wiki#tutorials), as well)
+7. If you are using a self patcher executable, copy its files to the *SelfPatcher* folder of the project
+8. All done! Now you can continue [creating your patches via this project](Creating-Patches#a-using-projectmanager-recommended) (I've updated [all the tutorials](https://github.com/yasirkula/SimplePatchTool/wiki#tutorials), as well)
