@@ -2,14 +2,19 @@ To create a patch for e.g. version 1.1.0 of your app, you should create a new su
 
 ## [Via the console app](About-the-Console-App)
 
+<details><summary><i>Click here to show/hide</i></summary><p>
+
 Use the `Patcher project_generate_patch` command. It takes the following arguments:
 
 - **projectRoot:** path of the project's directory
 - **silent:** (*optional*)(**_flag_**) progress will not be logged to the console
 
 **Example:** `Patcher project_generate_patch -projectRoot="C:\MyProject"`
+</p></details>
 
 ## Via Scripting API
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 **Namespace:** SimplePatchToolCore
 
@@ -55,9 +60,13 @@ Be aware that any expensive operations performed in these callbacks will block t
 `PatchResult Result { get; }`: returns *PatchResult.Success* if patch is created successfully, *PatchResult.Failed* otherwise. Its value should be checked after *IsRunning* returns *false*
 
 **Example code:** [SimplePatchToolConsoleApp.Program.ProjectGeneratePatch](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs)
+</p></details>
 
 ## [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 ![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window.png)
 
 Simply open the **Window-Simple Patch Tool** window, enter the project directory's path and click **Generate Patch**.
+</p></details>
