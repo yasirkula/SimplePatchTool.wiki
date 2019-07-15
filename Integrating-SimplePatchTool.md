@@ -52,7 +52,7 @@ patcher.UseVersionInfoVerifier( ( ref string xml ) => XMLSigner.VerifyXMLContent
 
 There are two ways to fetch SimplePatchTool's progress: 
 
-- **1. Calling the following methods and properties manually from time to time**
+<details><summary><b>1. Calling the following methods and properties manually from time to time</b></summary><p>
  
 `string FetchLog()`: fetches the next log that SimplePatchTool has generated. Returns *null*, if there is no log in the queue
 
@@ -71,8 +71,9 @@ There are two ways to fetch SimplePatchTool's progress:
 `PatchStage PatchStage { get; }`: returns the current stage of the patcher (e.g. *CheckingUpdates*, *DownloadingFiles*, *DeletingObsoleteFiles* and so on)
 
 `string NewVersion { get; }`: returns the version code of the new version (e.g. 1.2.0) or *null*, if it isn't determined (i.e. if the patcher didn't/couldn't fetch the VersionInfo yet)
+</p></details>
 
-- **2. Using a SimplePatchTool.IListener object**
+<details><summary><b>2. Using a SimplePatchTool.IListener object</b></summary><p>
 
 You can register a listener to SimplePatchTool using the `SetListener` function. This listener will receive the following callbacks:
 
@@ -89,6 +90,7 @@ void Finished(); // Currently running operation has finished
 ```
 
 Though you can implement the SimplePatchTool.IListener interface yourself, be aware that any expensive operations performed in these callbacks will block the patcher's thread. Instead, you are recommended to use the **PatcherAsyncListener** class which has a dedicated event for each callback and runs these events in a separate thread (if you are using [Unity](https://github.com/yasirkula/UnitySimplePatchTool/), use the **PatcherListener** class to receive callbacks on the main thread).
+</p></details>
 
 ### Fetching the result of the operation
 
