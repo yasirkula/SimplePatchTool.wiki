@@ -1,23 +1,26 @@
 With SimplePatchTool, you can host your patch files virtually anywhere you want as long as clients can access to those files. This tutorial assumes that the patch files (*RepairPatch*, *IncrementalPatch*, *InstallerPatch* directories and *VersionInfo.info*) are stored in a directory called *Output* on your computer.
 
-## A. Google Drive™
+<details><summary><b>Google Drive™</b></summary><p>
 
 1. *(first time only)* create an empty directory on your Drive (let's say *PatchFilesServer*)
 2. *(first time only)* right click the *PatchFilesServer* directory and select "*Get shareable link*" to make this directory public
 3. drag&drop the contents of *Output* directory into the *PatchFilesServer* directory
+</p></details>
 
-## B. Dropbox™
+<details><summary><b>Dropbox™</b></summary><p>
 
 1. *(first time only)* create an empty directory on your Dropbox (let's say *PatchFilesServer*)
 2. drag&drop the contents of *Output* directory into the *PatchFilesServer* directory (if drag&drop doesn't work, you may have to click the *Upload folder* button and upload each folder manually)
+</p></details>
 
-## C. Custom Server
+<details><summary><b>Custom Server</b></summary><p>
 
 1. *(first time only)* create an empty directory on your server (let's say *PatchFilesServer*)
 2. upload the contents of *Output* directory into the *PatchFilesServer* directory
 3. make sure that *PatchFilesServer* and its contents (recursive) are public
 
 **NOTE:** if you are using FileZilla to upload your files to the server, open `FTP: File Types` settings and make sure that the following file extensions are transferred in *Binary* mode and not in *ASCII* mode (the same may apply to other FTP applications, as well): [.patch](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Utilities/PatchParameters.cs), [.info](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Utilities/PatchParameters.cs), [.lzdat](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Utilities/PatchParameters.cs)
+</p></details>
 
 ## Example Directory Structure
 
