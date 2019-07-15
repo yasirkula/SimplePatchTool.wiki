@@ -1,8 +1,15 @@
+**NOTE:** the public key is usually embedded into the application (e.g. it can be stored in a string constant) but the private key must be stored in a safe location. If private key is compromised, then we can no longer assume that the xml files are signed by a trusted party.
+
 ## [Via the console app](About-the-Console-App)
 
+<details><summary><i>Click here to show/hide</i></summary><p>
+
 If you've created your project with the console app, then an RSA key pair is automatically generated for you.
+</p></details>
 
 ## Via Scripting API
+
+<details><summary><i>Click here to show/hide</i></summary><p>
 
 **Namespace:** SimplePatchToolCore and SimplePatchToolSecurity
 
@@ -10,7 +17,11 @@ If you've created your project with the console app, then an RSA key pair is aut
 ProjectManager project = new ProjectManager( projectRoot );
 SecurityUtils.CreateRSAKeyPairInDirectory( project.utilitiesPath );
 ```
+</p></details>
 
 ## [Via Unity plugin](https://github.com/yasirkula/UnitySimplePatchTool)
 
+<details><summary><i>Click here to show/hide</i></summary><p>
+
 If you've created your project with the Unity plugin, then an RSA key pair is automatically generated for you.
+</p></details>
