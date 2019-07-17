@@ -4,7 +4,9 @@
 
 <details><summary><i>Click here to show/hide</i></summary><p>
 
-If you've created your project with the console app, then an RSA key pair is automatically generated for you.
+If you've created your project with the console app, then an RSA key pair is automatically generated for you inside your project's `Other` directory: `public.key` (public RSA key) and `private.key` (private RSA key).
+
+If you haven't created a project yet, then you can [do so now](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Create) or use the [legacy method](https://github.com/yasirkula/SimplePatchTool/wiki/Legacy:-Generating-RSA-Key-Pair) to generate your RSA key pair.
 </p></details>
 
 ## Via Scripting API
@@ -23,5 +25,7 @@ SecurityUtils.CreateRSAKeyPairInDirectory( project.utilitiesPath );
 
 <details><summary><i>Click here to show/hide</i></summary><p>
 
-If you've created your project with the Unity plugin, then an RSA key pair is automatically generated for you.
+If you've created your project with the Unity plugin, then an RSA key pair is automatically generated for you inside your project's `Other` directory: `public.key` (public RSA key) and `private.key` (private RSA key).
+
+If you haven't created a project yet, then you can [do so now](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Create) or use the [legacy method](https://github.com/yasirkula/SimplePatchTool/wiki/Legacy:-Generating-RSA-Key-Pair) to generate your RSA key pair.
 </p></details>
