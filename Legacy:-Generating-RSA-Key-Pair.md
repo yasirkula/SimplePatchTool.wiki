@@ -9,7 +9,7 @@ Use the `Patcher generate_rsa_key_pair` command:
 - **private:** the filepath that the private RSA key will be generated at
 - **public:** the filepath that the public RSA key will be generated at
 
-**Example:** `Patcher generate_rsa_key_pair -private="C:\Users\USERNAME\Desktop\RSA_private" -public="C:\Users\USERNAME\Desktop\RSA_public"`
+**Example:** `Patcher generate_rsa_key_pair -private="C:\Users\USERNAME\Desktop\private.key" -public="C:\Users\USERNAME\Desktop\public.key"`
 </p></details>
 
 ## Via Scripting API
