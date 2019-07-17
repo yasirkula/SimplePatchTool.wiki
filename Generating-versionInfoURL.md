@@ -2,7 +2,7 @@ SimplePatchTool fetches an xml file called *VersionInfo.info* from the server of
 
 - But how does SimplePatchTool know where to fetch the *VersionInfo.info* from? Because you provide its url to SimplePatchTool during the integration phase (`versionInfoURL` parameter), prior to creating any patches.
 
-- Then how can you know the download url of a file that doesn't yet exist? Easy! You simply upload a dummy *VersionInfo.info* to where you'd like to host the real one at and then fetch this dummy file's download url. Afterwards, when you create a new patch, you can simply replace/update the contents of this dummy VersionInfo.info with the real one.
+- Then how can you know the download url of a file that doesn't yet exist? Easy! You simply upload a dummy *VersionInfo.info* to where you'd like to host the real one at and then fetch this dummy file's download url. Afterwards, when you create a new patch, you can replace/update the contents of this dummy VersionInfo.info with the real one.
 
 <details><summary><b>Hosting VersionInfo on Google Drive™</b></summary><p>
 
