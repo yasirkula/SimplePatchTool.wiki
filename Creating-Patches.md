@@ -12,9 +12,9 @@ There are two ways to create patches:
    - See [About Projects](About-Projects) to learn more about the structure of your project and customize its settings
    - If this is a self patching app, [create a self patcher executable](Creating-Self-Patcher-Executable) and put its files inside the project's *SelfPatcher* directory
 2. [Generate the patch](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Generating-Patch)
-3. [upload the patch files to the server of your choice](Hosting-Patch-Files)
-4. [update the download links in VersionInfo](Updating-Download-Links-in-VersionInfo)
-5. update the *VersionInfo.info* [on your server](Generating-versionInfoURL)
+3. [Upload the patch files to the server of your choice](Hosting-Patch-Files)
+4. [Update the download links in VersionInfo](Updating-Download-Links-in-VersionInfo)
+5. Update the *VersionInfo.info* [on your server](Generating-versionInfoURL)
 </p></details>
 
 ## B. Using legacy method
@@ -23,10 +23,10 @@ There are two ways to create patches:
 
 1. If this is a self patching app, [create a self patcher executable](Creating-Self-Patcher-Executable) and put its files inside a subdirectory called *SPPatcher* in your application directory
 2. [Generate the patch](https://github.com/yasirkula/SimplePatchTool/wiki/Legacy:-Generating-Patch)
-3. if your previous patch had any `<IncrementalPatch>`es in its VersionInfo, copy them to the newest VersionInfo
-4. [upload the patch files to the server of your choice](Hosting-Patch-Files)
-5. [update the download links in VersionInfo](Updating-Download-Links-in-VersionInfo)
-6. update the *VersionInfo.info* [on your server](Generating-versionInfoURL)
+3. If your previous patch had any `<IncrementalPatch>`es in its VersionInfo, copy them to the newest VersionInfo
+4. [Upload the patch files to the server of your choice](Hosting-Patch-Files)
+5. [Update the download links in VersionInfo](Updating-Download-Links-in-VersionInfo)
+6. Update the *VersionInfo.info* [on your server](Generating-versionInfoURL)
 </p></details>
 
 After you create a patch, a file named [{PROJECT_NAME}_vers.sptv](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Utilities/PatchParameters.cs) will automatically be created in the new version's directory. This file simply stores the version of the application.
