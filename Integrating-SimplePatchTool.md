@@ -113,8 +113,8 @@ Though you can implement the SimplePatchTool.IListener interface yourself, be aw
 
 - **RequiresAdminPriviledges**: we need admin permissions to update the files in the application directory
 - **FilesAreNotUpToDateAfterPatch**: after applying the patch, app is somehow still not up-to-date
-- **UnderMaintenance_AbortApp**: servers are currently under maintenance and users should not be allowed to launch the app (maintenance check requires [manual setup](Checking-For-Maintenance))
-- **UnderMaintenance_CanLaunchApp**: servers are currently under maintenance but users can continue using the app (maintenance check requires [manual setup](Checking-For-Maintenance))
+- **UnderMaintenance_AbortApp**: servers are currently under maintenance and users should not be allowed to launch the app (maintenance check requires [manual setup](Checking-For-Maintenance) after generating a patch)
+- **UnderMaintenance_CanLaunchApp**: servers are currently under maintenance but users can continue using the app (maintenance check requires [manual setup](Checking-For-Maintenance) after generating a patch)
 - **MultipleRunningInstances**: multiple instance of the application are running
 - **SelfPatcherNotFound**: self patcher executable couldn't be started because it doesn't exist
 
