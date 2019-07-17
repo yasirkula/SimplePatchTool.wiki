@@ -2,6 +2,8 @@
 
 **IMPORTANT:** after signing an XML file, changing even a single letter in that file will invalidate its signature. Thus, if you change your VersionInfo and/or PatchInfo'es after signing them, you need to sign them again.
 
+Prior to signing the patch files, make sure that a copy of your private RSA key is located at `Other\private.key` in your project directory.
+
 ### [Via the console app](About-the-Console-App)
 
 <details><summary><i>Click here to show/hide</i></summary><p>
@@ -42,9 +44,9 @@ Simply open the **Window-Simple Patch Tool** window, enter the project directory
 
 ## Verifying Patches
 
-To verify your VersionInfo and/or PatchInfo files while patching your application with SimplePatchTool, you need to register the `XMLSigner.VerifyXMLContents(string xml, string rsaPublicKey)` function to SimplePatchTool (see *UseVersionInfoVerifier* and *UsePatchInfoVerifier* functions [here](Integrating-SimplePatchTool#configuring-simplepatchtool)). Which means that you need to embed your public RSA key into your application (you can store it in a public string constant, for example). The public RSA key is located at `Other\public.key` in your project directory.
+To verify your VersionInfo and/or PatchInfo files while patching your application with SimplePatchTool, you need to register the `XMLSigner.VerifyXMLContents(string xml, string rsaPublicKey)` function to SimplePatchTool (see *UseVersionInfoVerifier* and *UsePatchInfoVerifier* functions [here](Integrating-SimplePatchTool#configuring-simplepatchtool)). Which means that you need to embed your public RSA key into your application (you can store it in a public string constant, for example).
 
-You are recommended to verify your XML files' signatures beforehand using one of the following methods to see if they were signed properly:
+You are recommended to verify your signed XML files' signatures beforehand using one of the following methods to see if they were signed properly (first, make sure that a copy of your public RSA key is located at `Other\public.key` in your project directory):
 
 ### [Via the console app](About-the-Console-App)
 
