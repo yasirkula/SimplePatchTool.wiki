@@ -11,7 +11,7 @@ To sign the `VersionInfo.info` file or a `{version1}__{version2}.info` file (i.e
 - **xml:** path of the xml file to sign
 - **key:** path of the **private** RSA key
 
-**Example:** `Patcher sign_xml -xml="C:\Users\USERNAME\Desktop\PatchFiles\VersionInfo.info" -key="C:\Users\USERNAME\Desktop\RSA_private"`
+**Example:** `Patcher sign_xml -xml="C:\Users\USERNAME\Desktop\PatchFiles\VersionInfo.info" -key="C:\Users\USERNAME\Desktop\private.key"`
 </p></details>
 
 ### Via Scripting API
@@ -51,7 +51,7 @@ To test whether or not an xml file is signed successfully, use the `Patcher veri
 - **xml:** path of the signed xml file
 - **key:** path of the **public** RSA key
 
-**Example:** `Patcher verify_xml -xml="C:\Users\USERNAME\Desktop\PatchFiles\VersionInfo.info" -key="C:\Users\USERNAME\Desktop\RSA_public"`
+**Example:** `Patcher verify_xml -xml="C:\Users\USERNAME\Desktop\PatchFiles\VersionInfo.info" -key="C:\Users\USERNAME\Desktop\public.key"`
 </p></details>
 
 ### Via Scripting API
