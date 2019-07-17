@@ -1,3 +1,12 @@
+## Prerequisites
+
+- take a look at the [Glossary](Glossary) to familiarize yourself with the terms that are used throughout the wiki
+- while checking for updates or applying a patch, SimplePatchTool downloads a file called *VersionInfo.info* from a url that you specify. To generate that url, see [Generating versionInfoURL](Generating-versionInfoURL)
+- if this is a self patching app (i.e. this app will be able to patch itself), then you'll need to [create a self patcher executable](Creating-Self-Patcher-Executable). You'll find instructions on where to put the self patcher executable's files at in the *Creating Patches* section
+- while creating patches, it is possible to sign the important patch files with an RSA key pair. This optional feature offers increased protection against man-in-the-middle attacks. If you are interested, then you'd first need to [generate an RSA key pair](Signing-&-Verifying-Patches#built-in-method) and embed the public key's contents into your application (e.g. in a string constant). Then, you can instruct SimplePatchTool to verify the patch files with this key using the `UseVersionInfoVerifier` and `UsePatchInfoVerifier` functions mentioned in the *Integration* section below
+
+## Integration
+
 To add patching support to your apps, you can create an instance of **SimplePatchTool** (*SimplePatchToolCore* namespace), configure it and then execute it. SimplePatchTool runs in a separate thread in the background, so you will probably want to fetch its progress from time to time to update your UI accordingly.
 
 ### Creating SimplePatchTool
