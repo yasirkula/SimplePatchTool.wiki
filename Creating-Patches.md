@@ -1,4 +1,8 @@
-**NOTE:** before creating your first patch, you should [integrate SimplePatchTool to your app](Integrating-SimplePatchTool). You are also recommended to see the [Recommended Project Structure](Recommended-Project-Structure).
+## Prerequisites
+
+- take a look at the [Glossary](Glossary) to familiarize yourself with the terms that are used throughout the wiki
+- [integrate SimplePatchTool to your app](Integrating-SimplePatchTool), if you haven't done already
+- see the [Recommended Project Structure](Recommended-Project-Structure)
 
 There are two ways to create patches:
 
