@@ -1,4 +1,4 @@
-After you generate a text file holding the download links (i.e. download links holder), it is time to update the download links in VersionInfo using this file:
+[After you generate a text file holding the download links (i.e. download links holder)](Providing-Custom-Download-Links#b1-generating-download-links-holder), it is time to update the download links in VersionInfo using this file:
 
 ## [Via the console app](About-the-Console-App)
 
