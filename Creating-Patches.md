@@ -4,6 +4,8 @@
 - [integrate SimplePatchTool to your app](Integrating-SimplePatchTool), if you haven't done already
 - see the [Recommended Project Structure](Recommended-Project-Structure)
 
+---
+
 There are two ways to create patches:
 
 ## A. Using ProjectManager (recommended)
