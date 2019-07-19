@@ -11,15 +11,17 @@ Use the `Patcher create` command. It takes the following arguments:
 - **name:** a unique name for your SimplePatchTool project. This name is used in several key locations, so give it a meaningful name with low collision chance and try not to change it after releasing the first version of your app. Name can only contain English letters and numbers
 - **version:** version code of the latest version of your app, e.g. `1.0`, `0.4.11.3` and so on
 - **prevRoot:** (*optional*) path of the previous version of your application. Providing a *prevRoot* will create an incremental patch. If this is the first release of your app, don't use this argument
+- **prevPatchRoot:** (*optional*) path of the directory that holds the previous version's patch files (the root directory that holds *VersionInfo.info* and folders like *RepairPatch*). If provided, repair patch files for unchanged files will simply be copied from the previous version's patch files instead of being recalculated. If this is the first release of your app, don't use this argument
 - **ignoredPaths:** (*optional*) path of a text file that stores paths of files/directories relative to the root path that [SimplePatchTool should ignore](Ignoring-Paths-in-Patches). One ignored path per line
 - **compressionRepair:** (*optional*) sets the compression algorithm used to compress the repair patch files (LZMA, GZIP or NONE)
 - **compressionIncremental:** (*optional*) sets the compression algorithm used to compress the incremental patch files (LZMA, GZIP or NONE)
 - **compressionInstaller:** (*optional*) sets the compression algorithm used to compress the installer patch files (LZMA, GZIP or NONE)
+- **skipUnchangedPatchFiles:** (*optional*)(**_flag_**) instructs SimplePatchTool to not generate patch files for files that didn't change since the last version. This could reduce bandwidth usage while uploading the generated patch files to the server. Note that if *prevPatchRoot* is not provided, this argument will have no effect
 - **dontCreateRepairPatch:** (*optional*)(**_flag_**) as the name suggests, instructs SimplePatchTool to not generate a repair patch. Might be useful when e.g. you have created a patch from version 1.2 to 1.3 and now you want to create only an incremental patch that patches directly from version 1.1 to 1.3 (and not wait for SimplePatchTool to regenerate the same repair files)
 - **dontCreateInstallerPatch:** (*optional*)(**_flag_**) instructs SimplePatchTool to not generate an installer patch
 - **silent:** (*optional*)(**_flag_**) progress will not be logged to the console
 
-**Example:** `Patcher create -root="C:\App v1.1" -prevRoot="C:\App v1.0" -version="1.1" -out="C:\Users\USERNAME\Desktop\PatchFiles" -name="MyProjectName"`
+**Example:** `Patcher create -root="C:\App v1.1" -prevRoot="C:\App v1.0" -version="1.1" -out="C:\Users\USERNAME\Desktop\PatchFiles 1.1" prevPatchRoot="C:\Users\USERNAME\Desktop\PatchFiles 1.0" -name="MyProjectName"`
 </p></details>
 
 ## Via Scripting API
@@ -51,6 +53,8 @@ Use the `Patcher create` command. It takes the following arguments:
 `PatchCreator SetMaintenanceCheckURL( string maintenanceCheckURL )`: sets the *MaintenanceCheckURL* of the VersionInfo that will be generated
 
 `PatchCreator SetCompressionFormat( CompressionFormat repairPatch, CompressionFormat installerPatch, CompressionFormat incrementalPatch )`: corresponds to the compression settings mentioned in the [console app section](#via-the-console-app) *(default: LZMA)*
+
+`PatchCreator SetPreviousPatchFilesRoot( string previousPatchFilesRoot, bool dontCreatePatchFilesForUnchangedFiles = false )`: corresponds to the *prevPatchRoot* and *skipUnchangedPatchFiles* arguments mentioned in the [console app section](#via-the-console-app)
 
 `PatchCreator SilentMode( bool silent )`: sets whether or not PatchCreator should log anything *(default: false)*
 
@@ -98,7 +102,7 @@ Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** butto
 
 ![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-legacy-create.png)
 
-These parameters correspond to the *root*, *prevRoot*, *out*, *name* and *version* arguments mentioned in the [console app section](#via-the-console-app). Instead of providing the [ignored paths](Ignoring-Paths-in-Patches) via a text file, you should enter them directly to the *Ignored paths* field. By default, `*output_log.txt` is ignored, which is the log file that Unity automatically generates.
+These parameters correspond to the *root*, *prevRoot*, *prevPatchRoot*, *out*, *name* and *version* arguments mentioned in the [console app section](#via-the-console-app). Instead of providing the [ignored paths](Ignoring-Paths-in-Patches) via a text file, you should enter them directly to the *Ignored paths* field. By default, `*output_log.txt` is ignored, which is the log file that Unity automatically generates.
 
 Clicking the **Create Patch** button starts generating the patch asynchronously, whereas the **Generate Console Command** button outputs a console command that can be used to generate the patch [via the console app](#via-the-console-app).
 </p></details>
