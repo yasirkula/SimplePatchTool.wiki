@@ -10,4 +10,4 @@
 - **Obsolete file:** files in the *application directory* that are not part of the up-to-date version of the app. These files are deleted after the application is patched
 - **VersionInfo:** an *xml* file that holds all the necessary information to update an app: hashes, file sizes and download urls of the files in the version and a brief information about each incremental patch
 - **PatchInfo:** an *xml* file that holds detailed information about an incremental patch. Before applying an incremental patch, SimplePatchTool fetches the corresponding PatchInfo
-- **ProjectInfo:** an *xml* file that is used to customize the patch creation process
+- **ProjectInfo:** an *xml* file that is used to customize the patch creation process via ProjectManager
