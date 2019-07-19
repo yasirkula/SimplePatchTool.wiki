@@ -30,7 +30,7 @@ There are two ways to create patches:
 
 1. If this is a self patching app, [create a self patcher executable](Creating-Self-Patcher-Executable) and put its files inside a subdirectory called *SPPatcher* in your application directory
 2. [Generate the patch](https://github.com/yasirkula/SimplePatchTool/wiki/Legacy:-Generating-Patch)
-3. If your previous patch had any `<IncrementalPatch>`es in its VersionInfo, copy them to the newest VersionInfo
+3. If your previous patch had any `<IncrementalPatch>`es in its VersionInfo, copy them to the newest VersionInfo (if they weren't copied automatically)
 4. [Upload the patch files to the server of your choice](Hosting-Patch-Files)
 5. [Update the download links in VersionInfo](Updating-Download-Links-in-VersionInfo)
 6. If you've embedded a public RSA key to your application during the integration phase to verify the signatures of your patch file(s) for increased security, then [sign your patch file(s)](https://github.com/yasirkula/SimplePatchTool/wiki/Legacy:-Signing-&-Verifying-Patches#signing-patches) with the private RSA key
