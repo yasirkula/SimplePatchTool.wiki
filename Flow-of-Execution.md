@@ -27,4 +27,4 @@ SimplePatchTool follows these steps while patching applications:
 - check if local files are now up-to-date. If somehow some files are still not up-to-date, try executing a repair patch
 - delete any obsolete local files
 - (*self patching*) create a *txt* file that holds basic commands for the self patcher to execute (like moving/deleting files)
-- (*self patching*) terminate the app and run the self patcher executable
+- (*self patching*) terminate the app and run the self patcher
