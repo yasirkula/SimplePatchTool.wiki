@@ -2,8 +2,8 @@ If you enter a `<MaintenanceCheckURL>` to VersionInfo and store a text file at t
 
 - if its first character is not **1**, it means that servers are functional
 - otherwise, it means that servers are currently under maintenance. SimplePatchTool won't apply patches while servers are under maintenance. In this case, the second character of the text file can be used to provide additional information to the [Scripting API](Integrating-SimplePatchTool#fetching-the-result-of-the-operation)
-  - if it is not **1**, it means that users can continue using the application while the servers are under maintenance
-  - otherwise, users are not allowed to launch the app until servers become functional again
+  - if it is not **1**, it means that users can continue using the application while the servers are under maintenance (*UnderMaintenance_CanLaunchApp*)
+  - otherwise, users are not allowed to launch the app until the servers become functional again (*UnderMaintenance_AbortApp*)
 
 Please note that the second character has a meaning only if you provide a custom logic for each scenario.
 
