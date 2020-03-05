@@ -7,7 +7,7 @@
 - **Binary diff:** stores the changes between two versions of the same file. It is usually more efficient to download a small diff file rather than downloading the whole file
 - **Self patching:** when enabled, patcher does not modify the files in the *application directory* but rather apply the patches to the *cache directory*. After all patches are applied there, application terminates itself and launches the *self patcher*. Self patching is the way to go when e.g. you want the launcher to patch itself, because apps can't patch themselves in conventional ways while they are still running
 - **Self patcher:** a tiny executable that finishes *self patching* by moving the patch files from the *cache directory* to the *application directory* and deleting any *obsolete files* afterwards
-- **Obsolete file:** files in the *application directory* that are not part of the up-to-date version of the app. These files are deleted after the application is patched
-- **VersionInfo:** an *xml* file that holds all the necessary information to update an app: hashes, file sizes and download urls of the files in the version and a brief information about each incremental patch
+- **Obsolete file:** files in the *application directory* that are not a part of the latest version of the app. These files are deleted during the patch
+- **VersionInfo:** an *xml* file that holds all the necessary information to update an app: each file's hash, file size, and download url,  as well as a summary of the incremental patches
 - **PatchInfo:** an *xml* file that holds detailed information about an incremental patch. Before applying an incremental patch, SimplePatchTool fetches the corresponding PatchInfo
-- **ProjectInfo:** an *xml* file that is used to customize the patch creation process via ProjectManager
+- **ProjectInfo:** an *xml* file that is used to customize the patch creation process; only available when using ProjectManager to create patches
