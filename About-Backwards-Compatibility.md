@@ -1,8 +1,8 @@
-SimplePatchTool receives new updates every now an then and sometimes, it becomes inevitable to break backwards compatibility while fixing bugs or adding new features. Please note that if an update is not backwards compatible, its commit message will definitely indicate it. So, if you have a published app that uses SimplePatchTool, creating a new patch with the new version of SimplePatchTool will prevent your existing users from updating their apps. But worry not, there is a workaround for this situation:
+SimplePatchTool receives new updates every now an then and sometimes, it becomes inevitable to break backwards compatibility while fixing bugs or adding new features. Please note that if an update is not backwards compatible, its commit message will definitely indicate it. So, if you already published your app, when you update SimplePatchTool to a non-backwards compatible version, your existing users will no longer be able to update their apps. But worry not, there is a workaround for this situation:
 
 Basically you'll now have two VersionInfo's: one for your existing users who have the old version of SimplePatchTool installed (let's say *VersionInfoOld*) and one for the new users who have the new version of SimplePatchTool installed (let's say *VersionInfoNew*). VersionInfoOld will have one last patch that updates the app to the newer version that uses VersionInfoNew. Afterwards, your users will receive new updates from VersionInfoNew.
 
-1. So, let's say that version 0.9 of your app uses the old version of SimplePatchTool and in the 1.0 update for your app, you want to update SimplePatchTool to the latest version, which is unfortunately not backwards compatible. Currently, your patch files look like this on the server:
+1. So, let's say that version 0.9 of your app uses the old version of SimplePatchTool and in the 1.0 update of your app, you want to update SimplePatchTool to the latest version, which is unfortunately not backwards compatible. Currently, your patch files look like this on the server:
 
 ```
 PatchFilesServer/
@@ -34,8 +34,8 @@ PatchFilesServerNew/
 7. As usual, upload the patch files to `PatchFilesServer` and update `PatchFilesServer/VersionInfo.info` (so, don't touch `PatchFilesServerNew` yet)
 8. Great! Now your users will be able to update their apps from version 0.9 to version 1.0 which has the up-to-date version of SimplePatchTool integrated
 9. You can get rid of the old version of SimplePatchTool now, we won't be using that old console app/Unity plugin anymore
-10. Remember that version 1.0 of your app fetches VersionInfo from `PatchFilesServerNew/VersionInfo.info`? We shouldn't leave that VersionInfo blank because then SimplePatchTool in version 1.0 of your app will complain about VersionInfo being empty. To fill that VersionInfo, we'll create a new patch with the new version of SimplePatchTool:
-    - simply create a new patch for the 1.0 version of your app, but this time using the new version of SimplePatchTool instead of the old version (so, use the latest version of the console app or the Unity plugin)
+10. It is time to fill `PatchFilesServerNew/VersionInfo.info`. To do so, we'll create a new patch with the new version of SimplePatchTool:
+    - simply create a new patch for version 1.0 of your app, but this time using the new version of SimplePatchTool instead of the old version (so, use the latest version of the console app or the Unity plugin)
     - upload the patch files to `PatchFilesServerNew`
     - update the VersionInfo at `PatchFilesServerNew/VersionInfo.info`
 
