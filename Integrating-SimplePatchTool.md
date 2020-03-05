@@ -28,9 +28,20 @@ To add patching support to your app, you simply create a **SimplePatchTool** obj
 
 `SimplePatchTool VerifyFilesOnServer( bool verifyFiles )`: if *verifyFiles* is set to *true*, files on the server [will be verified](Verifying-Files-on-Server) *(default: false)*
 
-`SimplePatchTool UseCustomDownloadHandler( DownloadHandlerFactory factoryFunction )`: instructs SimplePatchTool to use a custom download handler. By default, [a WebClient based download handler is used](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Other/PatchDownloadManager.cs) but on some platforms, WebClient may not support *https* urls (e.g. Unity). In such cases, you may want to use a custom download handler implementation that supports *https*. **DownloadHandlerFactory** has the following signature: `delegate IDownloadHandler DownloadHandlerFactory()`
+`SimplePatchTool UseCustomDownloadHandler( DownloadHandlerFactory factoryFunction )`: instructs SimplePatchTool to use a custom download handler. By default, [a WebClient based download handler is used](https://github.com/yasirkula/SimplePatchTool/blob/master/SimplePatchToolCore/Other/PatchDownloadManager.cs) but on some platforms, WebClient may not support *https* urls (e.g. Unity). In such cases, you may want to use a custom download handler implementation that supports *https*. **DownloadHandlerFactory** has the following signature: `delegate IDownloadHandler DownloadHandlerFactory()`. If you are using Unity, you should call this function as follows:
 
-`SimplePatchTool UseCustomFreeSpaceCalculator( FreeDiskSpaceCalculator freeSpaceCalculatorFunction )`: by default, SimplePatchTool uses the *DriveInfo.AvailableFreeSpace* property to determine the free space of a drive but on some platforms, it may not be supported (e.g. Unity). In such cases, you may want to use a custom function to calculate the free space of a drive correctly (or, you can use a function that returns *long.MaxValue* to skip free space check entirely). **FreeDiskSpaceCalculator** has the following signature: `delegate long FreeDiskSpaceCalculator( string drive )`
+```csharp
+// Default IDownloadHandler implementation doesn't support https in Unity
+patcher.UseCustomDownloadHandler( () => new CookieAwareWebClient() );
+```
+
+`SimplePatchTool UseCustomFreeSpaceCalculator( FreeDiskSpaceCalculator freeSpaceCalculatorFunction )`: by default, SimplePatchTool uses the *DriveInfo.AvailableFreeSpace* property to determine the free space of a drive but on some platforms, it may not be supported (e.g. Unity). In such cases, you may want to use a custom function to calculate the free space of a drive correctly (or, you can use a function that returns *long.MaxValue* to skip free space check entirely). **FreeDiskSpaceCalculator** has the following signature: `delegate long FreeDiskSpaceCalculator( string drive )`. If you are using Unity, you should call this function as follows:
+
+```csharp
+// Default implementation (DriveInfo.AvailableFreeSpace) throws NotImplementedException in Unity 5.6.2,
+// so skip this stage until a Unity-compatible solution is found
+patcher.UseCustomFreeSpaceCalculator( ( drive ) => long.MaxValue );
+```
 
 `SimplePatchTool UseVersionInfoVerifier( XMLVerifier verifierFunction )`: instructs SimplePatchTool to verify VersionInfo.xml with the provided function. **XMLVerifier** has the following signature: `delegate bool XMLVerifier( ref string xmlContents )`. This function must return *true* only if the contents of VersionInfo (**xmlContents**) is genuine. If VersionInfo is encrypted, then *xmlContents* should be decrypted. If you aren't planning to sign/encrypt your VersionInfo, then don't call this function. If you are planning to sign your VersionInfo with an RSA key, simply call this function as follows:
 
