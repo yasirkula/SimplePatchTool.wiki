@@ -1,4 +1,4 @@
-With SimplePatchTool, you can host your patch files virtually anywhere you want as long as clients can access to those files. This tutorial assumes that the patch files (*RepairPatch*, *IncrementalPatch*, *InstallerPatch* directories and *VersionInfo.info*) are stored in a directory called *Output* on your computer.
+With SimplePatchTool, you can host your patch files virtually anywhere you want as long as the clients can access these files. This tutorial assumes that the patch files (*RepairPatch*, *IncrementalPatch*, *InstallerPatch* directories and *VersionInfo.info*) are stored in a directory called *Output* on your computer.
 
 <details><summary><b>Google Drive™</b></summary><p>
 
@@ -24,7 +24,7 @@ With SimplePatchTool, you can host your patch files virtually anywhere you want 
 
 ## Example Directory Structure
 
-After following this tutorial, patch files on your server should be organized similar to this:
+After following this tutorial, patch files on the server should look like this:
 
 **Initial version**
 
@@ -64,4 +64,4 @@ PatchFilesServer/
     └── 1_1__1_2.patch
 ```
 
-For launchers, you should create and maintain two separate *PatchFilesServer* directories: one for the launcher's patches and one for the main app's patches.
+For self patching launchers, you should create and maintain two separate *PatchFilesServer* directories: one for the launcher's patches and one for the main app's patches.
