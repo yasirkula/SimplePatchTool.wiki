@@ -1,4 +1,4 @@
-To create a patch for e.g. version 1.1.0 of your app, you should create a new subdirectory inside the project's *Versions* directory named `1.1.0` and copy/move your app's files and folders inside this subdirectory. You can then generate the patch using one of the following methods (generated patch files will be located inside the project's *Output* directory):
+To create a patch for e.g. version 1.1.0 of your app, you should create a new subdirectory named `1.1.0` inside the project's *Versions* folder and copy/move your app's files there. Then, you can then generate the patch using one of the following methods (generated patch files will be located inside the project's *Output* folder):
 
 ## [Via the console app](About-the-Console-App)
 
