@@ -44,9 +44,9 @@ Simply open the **Window-Simple Patch Tool** window, enter the project directory
 
 ## Verifying Patches
 
-To verify your VersionInfo and/or PatchInfo files while patching your application with SimplePatchTool, you need to register the `XMLSigner.VerifyXMLContents(string xml, string rsaPublicKey)` function to SimplePatchTool (see *UseVersionInfoVerifier* and *UsePatchInfoVerifier* functions [here](Integrating-SimplePatchTool#configuring-simplepatchtool)). Which means that you need to embed your public RSA key into your application (you can store it in a public string constant, for example).
+To verify the VersionInfo and/or PatchInfo files while patching the application, make sure to register to SimplePatchTool's [*UseVersionInfoVerifier*](Integrating-SimplePatchTool#configuring-simplepatchtool)/[*UsePatchInfoVerifier*](Integrating-SimplePatchTool#configuring-simplepatchtool) functions with `XMLSigner.VerifyXMLContents(string xml, string rsaPublicKey)`. Which means that you need to embed your public RSA key into your application (you can store it in a public string constant, for example).
 
-Prior to publishing a new patch with signed XMLs, you are recommended to verify your XML files' signatures using one of the following methods to see if they were signed properly (first, make sure that a copy of your public RSA key is located at `Other\public.key` in your project directory):
+Prior to publishing a new patch with signed XMLs, you are recommended to verify your XML files' signatures using one of the following methods. But first, make sure that a copy of your public RSA key is located at `Other\public.key` in your project directory.
 
 ### [Via the console app](About-the-Console-App)
 
