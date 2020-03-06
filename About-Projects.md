@@ -14,7 +14,8 @@ Project directory/
 │   └── ...Self patcher files...
 ├── Other/
 │   ├── DownloadLinks.txt
-│   └── private.key (optional)
+|   |   private.key (optional)
+│   └── public.key (optional)
 └── Settings.xml
 ```
 
