@@ -1,5 +1,3 @@
-**NOTE:** before creating a project, you are recommended to take a look at the [About Projects](About-Projects) section.
-
 ## [Via the console app](About-the-Console-App)
 
 <details><summary><i>Click here to show/hide</i></summary><p>
