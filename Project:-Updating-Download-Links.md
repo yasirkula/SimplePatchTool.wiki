@@ -1,4 +1,4 @@
-After filling the `Other\DownloadLinks.txt` file in your project directory with the [download links of your patch files](Providing-Custom-Download-Links#b1-generating-download-links-holder), you can update your VersionInfo with these download links as follows:
+After filling the `Other\DownloadLinks.txt` file in your project directory with the download links, you can update the VersionInfo with these download links as follows:
 
 ## [Via the console app](About-the-Console-App)
 
