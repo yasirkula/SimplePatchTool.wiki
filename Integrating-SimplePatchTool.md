@@ -1,9 +1,10 @@
 ## Prerequisites
 
 - take a look at the [Glossary](Glossary) to familiarize yourself with the terms that are used throughout the wiki
+- add a reference to [SimplePatchTool.dll](https://github.com/yasirkula/SimplePatchTool/tree/master/Extras/lib) (it is already referenced in the Unity plugin)
 - SimplePatchTool needs to know where to download *VersionInfo.info* from. See [Generating versionInfoURL](Generating-versionInfoURL) to generate this url
 - if this is a self patching app (i.e. this app will be able to patch itself), then you'll need to [create a self patcher](Creating-Self-Patcher-Executable). You'll find instructions on where to put the self patcher later on
-- while creating patches, it is possible to sign the important patch files with an RSA key pair. This optional feature offers increased protection against man-in-the-middle attacks. If you are interested, then you need to [generate an RSA key pair](Generating-RSA-Key-Pair) and embed the public key's contents into your application (e.g. in a string constant)
+- while creating patches, it is possible to sign the important patch files with an RSA key pair. This optional feature offers increased protection against man-in-the-middle attacks. If you are interested, then you need to [generate an RSA key pair](Generating-RSA-Key-Pair) and embed the public key's contents into your application (e.g. in a string constant). You'll also need to add a reference to [SimplePatchToolSecurity.dll](https://github.com/yasirkula/SimplePatchTool/tree/master/Extras/lib) (it is already referenced in the Unity plugin)
 
 ## Integration
 
