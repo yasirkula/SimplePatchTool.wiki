@@ -5,7 +5,7 @@ It is recommended that you complete the [Self Patching App Tutorial](Self-Patchi
 ~~**Video tutorial:** https://www.youtube.com/watch?v=z5-5TJTN_7w~~ (legacy tutorial)
 
 - see the [recommended project structure for launchers](Recommended-Project-Structure)
-- open the [LauncherWinForms](https://github.com/yasirkula/SimplePatchTool/tree/master/Extras#launcherwinforms) project
+- open the [LauncherWinForms](https://github.com/yasirkula/SimplePatchTool/tree/master/Extras) project
 - [generate versionInfoURLs](Generating-versionInfoURL) for the launcher and the main app and paste them to the **LAUNCHER_VERSIONINFO_URL** and **MAINAPP_VERSIONINFO_URL** constants of *LauncherWindow.cs*
 - decide a **MAINAPP_SUBDIRECTORY** (let's say *MainApp*) and **MAINAPP_EXECUTABLE** (let's say *MainApp.exe*)
 - [create a project for the launcher](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Create)
