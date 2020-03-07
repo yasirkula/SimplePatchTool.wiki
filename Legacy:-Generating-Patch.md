@@ -1,5 +1,3 @@
-**NOTE:** [using projects](Creating-Patches) is the easier and the recommended way of creating patches.
-
 ## [Via the console app](About-the-Console-App)
 
 <details><summary><i>Click here to show/hide</i></summary><p>
@@ -8,16 +6,16 @@ Use the `Patcher create` command. It takes the following arguments:
 
 - **root:** path of the up-to-date (latest) version of your application
 - **out:** patch files will be generated here
-- **name:** a unique name for your SimplePatchTool project. This name is used in several key locations, so give it a meaningful name with low collision chance and try not to change it after releasing the first version of your app. Name can only contain English letters and numbers
-- **version:** version code of the latest version of your app, e.g. `1.0`, `0.4.11.3` and so on
+- **name:** a unique name for your SimplePatchTool project. This name is used in several key locations, so give it a meaningful name with low collision chance and try not to change it after releasing the first version of your app. Name can contain only English letters and numbers
+- **version:** version number of the latest version of your app, e.g. `1.0`, `0.4.11.3` and so on
 - **prevRoot:** (*optional*) path of the previous version of your application. Providing a *prevRoot* will create an incremental patch. If this is the first release of your app, don't use this argument
-- **prevPatchRoot:** (*optional*) path of the directory that holds the previous version's patch files (the root directory that holds *VersionInfo.info* and folders like *RepairPatch*). If provided, repair patch files for unchanged files will simply be copied from the previous version's patch files instead of being recalculated. If this is the first release of your app, don't use this argument
-- **ignoredPaths:** (*optional*) path of a text file that stores paths of files/directories relative to the root path that [SimplePatchTool should ignore](Ignoring-Paths-in-Patches). One ignored path per line
+- **prevPatchRoot:** (*optional*) path of the directory that holds the previous version's patch files (the directory that holds *VersionInfo.info* and folders like *RepairPatch*). If provided, repair patch files for unchanged files will simply be copied from the previous version's patch files instead of being recalculated. If this is the first release of your app, don't use this argument
+- **ignoredPaths:** (*optional*) path of a text file that stores the paths that [SimplePatchTool should ignore](Ignoring-Paths-in-Patches). One ignored path per line
 - **compressionRepair:** (*optional*) sets the compression algorithm used to compress the repair patch files (LZMA, GZIP or NONE)
 - **compressionIncremental:** (*optional*) sets the compression algorithm used to compress the incremental patch files (LZMA, GZIP or NONE)
 - **compressionInstaller:** (*optional*) sets the compression algorithm used to compress the installer patch files (LZMA, GZIP or NONE)
 - **skipUnchangedPatchFiles:** (*optional*)(**_flag_**) instructs SimplePatchTool to not generate patch files for files that didn't change since the last version. This could reduce bandwidth usage while uploading the generated patch files to the server. Note that if *prevPatchRoot* is not provided, this argument will have no effect
-- **dontCreateRepairPatch:** (*optional*)(**_flag_**) as the name suggests, instructs SimplePatchTool to not generate a repair patch. Might be useful when e.g. you have created a patch from version 1.2 to 1.3 and now you want to create only an incremental patch that patches directly from version 1.1 to 1.3 (and not wait for SimplePatchTool to regenerate the same repair files)
+- **dontCreateRepairPatch:** (*optional*)(**_flag_**) as the name suggests, instructs SimplePatchTool to not generate a repair patch. Might be useful when e.g. you have created a patch from version 1.2 to 1.3 and now you want to create only an incremental patch that patches directly from version 1.1 to 1.3 (and not wait for SimplePatchTool to regenerate the same repair patch files)
 - **dontCreateInstallerPatch:** (*optional*)(**_flag_**) instructs SimplePatchTool to not generate an installer patch
 - **silent:** (*optional*)(**_flag_**) progress will not be logged to the console
 
