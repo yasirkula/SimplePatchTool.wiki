@@ -28,7 +28,7 @@ There are two ways to create patches:
 
 <details><summary><i>Click here to show/hide</i></summary><p>
 
-1. If this is a self patching app, [create a self patcher](Creating-Self-Patcher-Executable) and put its files inside a subdirectory called *SPPatcher* in your application directory
+1. If this is a self patching app, [create a self patcher](Creating-Self-Patcher-Executable) and put its files inside a subdirectory called *SPPatcher* in your application directory (built project)
 2. [Generate the patch](https://github.com/yasirkula/SimplePatchTool/wiki/Legacy:-Generating-Patch)
 3. If your previous patch had any `<IncrementalPatch>`es in its VersionInfo, copy them to the newest VersionInfo (only if they weren't copied automatically)
 4. [Upload the patch files to the server of your choice](Hosting-Patch-Files)
