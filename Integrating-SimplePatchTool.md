@@ -43,13 +43,13 @@ patcher.UseCustomDownloadHandler( () => new CookieAwareWebClient() );
 patcher.UseCustomFreeSpaceCalculator( ( drive ) => long.MaxValue );
 ```
 
-`SimplePatchTool UseVersionInfoVerifier( XMLVerifier verifierFunction )`: instructs SimplePatchTool to verify VersionInfo.info with the provided function. **XMLVerifier** has the following signature: `delegate bool XMLVerifier( ref string xmlContents )`. This function must return *true* only if the contents of VersionInfo (**xmlContents**) is genuine. If VersionInfo is encrypted, then *xmlContents* should be decrypted. If you aren't planning to sign/encrypt your VersionInfo, then don't call this function. If you are planning to sign your VersionInfo with an RSA key, simply call this function as follows:
+`SimplePatchTool UseVersionInfoVerifier( XMLVerifier verifierFunction )`: instructs SimplePatchTool to verify *VersionInfo.info* with the provided function. **XMLVerifier** has the following signature: `delegate bool XMLVerifier( ref string xmlContents )`. This function must return *true* only if the contents of VersionInfo (**xmlContents**) is genuine. If VersionInfo is encrypted, then *xmlContents* should be decrypted. If you aren't planning to sign/encrypt your VersionInfo, then don't call this function. If you are planning to sign your VersionInfo with an RSA key, simply call this function as follows:
 
 ```csharp
 patcher.UseVersionInfoVerifier( ( ref string xml ) => XMLSigner.VerifyXMLContents( xml, publicRSAKey ) );
 ```
 
-`SimplePatchTool UsePatchInfoVerifier( XMLVerifier verifierFunction )`: instructs SimplePatchTool to verify PatchInfo.info with the provided function. Similar to *UseVersionInfoVerifier*, if you are planning to sign your PatchInfo with an RSA key, simply call this function as follows:
+`SimplePatchTool UsePatchInfoVerifier( XMLVerifier verifierFunction )`: instructs SimplePatchTool to verify *PatchInfo.info* with the provided function. Similar to *UseVersionInfoVerifier*, if you are planning to sign your PatchInfo with an RSA key, simply call this function as follows:
 
 ```csharp
 patcher.UsePatchInfoVerifier( ( ref string xml ) => XMLSigner.VerifyXMLContents( xml, publicRSAKey ) );
