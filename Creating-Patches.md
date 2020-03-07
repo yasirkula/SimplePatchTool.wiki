@@ -2,7 +2,7 @@
 
 - take a look at the [Glossary](Glossary) to familiarize yourself with the terms that are used throughout the wiki
 - [integrate SimplePatchTool](Integrating-SimplePatchTool), if you haven't done already
-- build/compile the applicationproject
+- build/compile the application
 - see the [Recommended Project Structure](Recommended-Project-Structure)
 
 ---
