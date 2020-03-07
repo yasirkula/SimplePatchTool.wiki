@@ -22,7 +22,7 @@
 - [About Backwards Compatibility](About-Backwards-Compatibility)
 - [About Projects](About-Projects)
 - [About the Console App](About-the-Console-App)
-- [Creating Self Patcher Executable](Creating-Self-Patcher-Executable)
+- [Creating Self Patcher](Creating-Self-Patcher-Executable)
 - [Testing Patches](Testing-Patches)
 - [Recommended Project Structure](Recommended-Project-Structure)
 - [Localization](Localization)
