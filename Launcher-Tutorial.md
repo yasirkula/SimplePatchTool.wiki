@@ -24,5 +24,5 @@ It is recommended that you complete the [Self Patching App Tutorial](Self-Patchi
 - after letting the launcher download the main app, try deleting a file from *MainApp* and hit the *Repair Game* button in the launcher to test repairing the main app
 - make some changes to LauncherWinForms' user interface, rebuild it and move its files to another subdirectory called `1.1` inside the *Versions* folder of the launcher's project
 - [create another patch](Creating-Patches) for the launcher
-- if you launch the version 1.0 of the launcher now, you'll see that it'll detect the 1.1 update and prompt you to update itself to that version, well done!
+- if you launch the version 1.0 of the launcher now, you'll see that it detects the 1.1 update and prompts you to update itself to that version, well done!
 - feel free to create a new version of the main app, as well
