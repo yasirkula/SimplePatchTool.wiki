@@ -1,24 +1,24 @@
-You can use the `Patcher apply` command to try applying a patch from the [console app](About-the-Console-App):
+You can use the `Patcher apply` command to try applying a patch via the [console app](About-the-Console-App):
 
-- **root:** root path of the application that is to be updated
-- **versionURL:** url of the VersionInfo
+- **root:** root path of the application that is to be updated (application directory)
+- **versionURL:** download URL of the *VersionInfo.info*
 - **dontUseIncrementalPatch:** (*optional*)(**_flag_**) SimplePatchTool will not apply incremental patches
 - **dontUseRepairPatch:** (*optional*)(**_flag_**) SimplePatchTool will not apply repair patch
 - **dontUseInstallerPatch:** (*optional*)(**_flag_**) SimplePatchTool will not apply installer patch
 - **verifyFiles:** (*optional*)(**_flag_**) files on the server [will be verified](Verifying-Files-on-Server)
 - **silent:** (*optional*)(**_flag_**) progress will not be logged to console
-- **versionInfoKey:** (*optional*) path of the **public** RSA key that will be used to [verify the VersionInfo](Signing-&-Verifying-Patches)
-- **patchInfoKey:** (*optional*) path of the **public** RSA key that will be used to [verify PatchInfo's](Signing-&-Verifying-Patches)
-
-Currently, it is not possible to test self patching from the console app.
+- **versionInfoKey:** (*optional*) if you've signed *VersionInfo.info* with a private RSA key, then pass the path of the **public** RSA key here
+- **patchInfoKey:** (*optional*) if you've signed *PatchInfo.info* with a private RSA key, then pass the path of the **public** RSA key here
 
 **Example:** `Patcher apply -root="C:\App v1.1" -versionURL="https://www.myserver.com/PatchFiles/VersionInfo.info"`
 
-To only check for updates via the console app, use the `Patcher check_updates` command. In addition to *root*, *versionURL*, *silent* and *versionInfoKey* arguments mentioned above, it can take the following argument:
+To check for updates only, use the `Patcher check_updates` command. In addition to *root*, *versionURL*, *silent* and *versionInfoKey* arguments mentioned above, it can take the following argument:
 
-- **checkVersionOnly:** (*optional*)(**_flag_**) when enabled, only the version code of the application is compared against the VersionInfo to see if there is an update. Otherwise, hashes and sizes of the files in the application directory are compared against VersionInfo (i.e. integrity check)
+- **checkVersionOnly:** (*optional*)(**_flag_**) when enabled, only the version number of the application is compared against the VersionInfo to see if there is an update. Otherwise, hashes and sizes of the files in the application directory are compared against VersionInfo (i.e. verifying integrity of files)
 
 **Example:** `Patcher check_updates -root="C:\App v1.1" -versionURL="https://www.myserver.com/PatchFiles/VersionInfo.info"`
+
+Currently, it is not possible to test self patching via the console app.
 
 ### Testing on local file system
 
