@@ -43,13 +43,13 @@ patcher.UseCustomDownloadHandler( () => new CookieAwareWebClient() );
 patcher.UseCustomFreeSpaceCalculator( ( drive ) => long.MaxValue );
 ```
 
-`SimplePatchTool UseVersionInfoVerifier( XMLVerifier verifierFunction )`: instructs SimplePatchTool to verify VersionInfo.xml with the provided function. **XMLVerifier** has the following signature: `delegate bool XMLVerifier( ref string xmlContents )`. This function must return *true* only if the contents of VersionInfo (**xmlContents**) is genuine. If VersionInfo is encrypted, then *xmlContents* should be decrypted. If you aren't planning to sign/encrypt your VersionInfo, then don't call this function. If you are planning to sign your VersionInfo with an RSA key, simply call this function as follows:
+`SimplePatchTool UseVersionInfoVerifier( XMLVerifier verifierFunction )`: instructs SimplePatchTool to verify VersionInfo.info with the provided function. **XMLVerifier** has the following signature: `delegate bool XMLVerifier( ref string xmlContents )`. This function must return *true* only if the contents of VersionInfo (**xmlContents**) is genuine. If VersionInfo is encrypted, then *xmlContents* should be decrypted. If you aren't planning to sign/encrypt your VersionInfo, then don't call this function. If you are planning to sign your VersionInfo with an RSA key, simply call this function as follows:
 
 ```csharp
 patcher.UseVersionInfoVerifier( ( ref string xml ) => XMLSigner.VerifyXMLContents( xml, publicRSAKey ) );
 ```
 
-`SimplePatchTool UsePatchInfoVerifier( XMLVerifier verifierFunction )`: instructs SimplePatchTool to verify PatchInfo.xml with the provided function. Similar to *UseVersionInfoVerifier*, if you are planning to sign your PatchInfo with an RSA key, simply call this function as follows:
+`SimplePatchTool UsePatchInfoVerifier( XMLVerifier verifierFunction )`: instructs SimplePatchTool to verify PatchInfo.info with the provided function. Similar to *UseVersionInfoVerifier*, if you are planning to sign your PatchInfo with an RSA key, simply call this function as follows:
 
 ```csharp
 patcher.UsePatchInfoVerifier( ( ref string xml ) => XMLSigner.VerifyXMLContents( xml, publicRSAKey ) );
@@ -134,4 +134,4 @@ Though you can implement the SimplePatchTool.IListener interface yourself, be aw
 
 `string FailDetails { get; }`: if *Result* is *PatchResult.Failed*, returns a localized string that briefly explains why the patcher has failed
 
-**Example code:** [SimplePatchToolConsoleApp.Program.CheckForUpdates](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs) and [SimplePatchToolConsoleApp.Program.ApplyPatch](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs). Also see the [WinForms-based launcher](https://github.com/yasirkula/SimplePatchTool/tree/master/Extras#launcherwinforms) example. For Unity, you can see the [example scenes](https://github.com/yasirkula/UnitySimplePatchTool#examples).
+**Example code:** [SimplePatchToolConsoleApp.Program.CheckForUpdates](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs) and [SimplePatchToolConsoleApp.Program.ApplyPatch](https://github.com/yasirkula/SimplePatchTool/blob/master/Extras/SimplePatchToolConsoleApp/Program.cs). Also see the [WinForms-based launcher example](https://github.com/yasirkula/SimplePatchTool/tree/master/Extras#launcherwinforms). For Unity, you can see the [example scenes](https://github.com/yasirkula/UnitySimplePatchTool#examples).
