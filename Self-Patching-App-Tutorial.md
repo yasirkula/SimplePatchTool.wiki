@@ -118,4 +118,4 @@ namespace SPTSelfPatchingAppDemo
 - you've created your first patch, great! We should now create a second patch to test the patcher. First, make some changes to the console app (e.g. increment the value of **VERSION**)
 - rebuild the console app and move its files to another subdirectory called `1.1` inside the *Versions* folder of the project
 - [create another patch](Creating-Patches)
-- if you launch the version 1.0 of your console app now, you'll see that it'll detect the 1.1 update and prompt you to update itself to that version, well done!
+- if you launch the version 1.0 of your console app now, you'll see that it detects the 1.1 update and prompts you to update itself to that version, well done!
