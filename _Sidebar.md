@@ -11,7 +11,6 @@
   - [Hosting Patch Files](Hosting-Patch-Files)
   - [Updating Download Links in VersionInfo](Updating-Download-Links-in-VersionInfo)
     - [Custom Links](Providing-Custom-Download-Links)
-- [Signing & Verifying Patches](Signing-&-Verifying-Patches)
 
 **Tutorials**
 - [Self Patching App](Self-Patching-App-Tutorial)
