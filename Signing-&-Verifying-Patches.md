@@ -4,12 +4,7 @@ As an additional layer of security against man-in-the-middle attacks, you can si
 
 ## Built-in Method
 
-To use the built-in functions to sign/verify your patches, you must first generate an RSA key pair:
-
-- [Using ProjectManager (recommended)](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Generating-RSA-Key-Pair)
-- [Using legacy method](https://github.com/yasirkula/SimplePatchTool/wiki/Legacy:-Generating-RSA-Key-Pair)
-
-Then, you can sign & verify your patches with these keys:
+To use the built-in functions to sign/verify your patches, you must first [generate an RSA key pair](Generating-RSA-Key-Pair). Then, you can sign & verify your patches with these keys:
 
 - [Using ProjectManager (recommended)](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Signing-&-Verifying-Patches)
 - [Using legacy method](https://github.com/yasirkula/SimplePatchTool/wiki/Legacy:-Signing-&-Verifying-Patches)
