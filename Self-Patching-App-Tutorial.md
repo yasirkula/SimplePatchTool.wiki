@@ -110,12 +110,12 @@ namespace SPTSelfPatchingAppDemo
 
 - follow [these steps](Generating-versionInfoURL) and paste VersionInfo's url to the **VERSION_INFO_URL** constant
 - [create a project](https://github.com/yasirkula/SimplePatchTool/wiki/Project:-Create)
-- as this console app uses self patching, we need a self patcher executable: [create a self patcher executable](Creating-Self-Patcher-Executable) and put it inside the *SelfPatcher* directory of the project
-- enter the name of the self patcher executable to the **SELF_PATCHER_EXECUTABLE** constant
-- create a subdirectory called `1.0` inside the *Versions* directory of the project
-- build the console app and move the generated executables and libraries into the `1.0` subdirectory
-- follow [these steps](Creating-Patches#a-using-projectmanager-recommended) to create a patch, upload it to the server, update download links in VersionInfo and etc.
+- as this console app uses self patching, we need a self patcher: [create a self patcher](Creating-Self-Patcher-Executable) and put it inside the *SelfPatcher* directory of the project
+- enter the name of the self patcher's executable to the **SELF_PATCHER_EXECUTABLE** constant
+- create a subdirectory called `1.0` inside the *Versions* folder of the project
+- build the console app and move the generated files into the `1.0` subdirectory
+- follow [these steps](Creating-Patches) to create a patch (you can skip the *Prerequisites*)
 - you've created your first patch, great! We should now create a second patch to test the patcher. First, make some changes to the console app (e.g. increment the value of **VERSION**)
-- rebuild the console app and move its files to another subdirectory called `1.1` inside the *Versions* directory of the project
-- create another patch following [these steps](Creating-Patches#a-using-projectmanager-recommended)
-- if you launch the 1.0 version of your console app now, you'll see that it'll detect the 1.1 update and prompt you to update itself to that version, well done!
+- rebuild the console app and move its files to another subdirectory called `1.1` inside the *Versions* folder of the project
+- [create another patch](Creating-Patches)
+- if you launch the version 1.0 of your console app now, you'll see that it'll detect the 1.1 update and prompt you to update itself to that version, well done!
