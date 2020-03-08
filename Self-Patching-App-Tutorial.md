@@ -3,7 +3,7 @@ In this tutorial, you will see how to add self patching support to a simple cons
 ~~**Video tutorial:** https://www.youtube.com/watch?v=YUwgsfYQKFo~~ (legacy tutorial)
 
 - create a console app project and add [SimplePatchTool.dll](https://github.com/yasirkula/SimplePatchTool/tree/master/Extras/lib) as reference to it
-- change *Program.cs* as following:
+- change *Program.cs* as follows:
 
 ```csharp
 using SimplePatchToolCore;
@@ -115,7 +115,7 @@ namespace SPTSelfPatchingAppDemo
 - create a subdirectory called `1.0` inside the *Versions* folder of the project
 - build the console app and move the generated files into the `1.0` subdirectory
 - follow [these steps](Creating-Patches) to create a patch (you can skip the *Prerequisites*)
-- you've created your first patch, great! We should now create a second patch to test the patcher. First, make some changes to the console app (e.g. increment the value of **VERSION**)
+- you've created your first patch, great! Now, we should create a second patch to test the patcher. First, make some changes to the console app (e.g. increment the value of **VERSION**)
 - rebuild the console app and move its files to another subdirectory called `1.1` inside the *Versions* folder of the project
 - [create another patch](Creating-Patches)
 - if you launch the version 1.0 of your console app now, you'll see that it detects the 1.1 update and prompts you to update itself to that version, well done!
