@@ -20,6 +20,11 @@ To check for updates only, use the `Patcher check_updates` command. In addition 
 
 Currently, it is not possible to test self patching via the console app.
 
-### Testing on local file system
+## Testing on local file system
 
-After creating a patch, you can quickly test it via the console app without having to upload the files to a server first. To do this, simply assign the *PatchFiles* (or *Output*) directory to *VersionInfo.info*'s *BaseDownloadURL*: `<BaseDownloadURL>file://C:\Users\USERNAME\Desktop\Project\Output\</BaseDownloadURL>` (notice how the path ends with a path separator char)(don't forget to revert its value afterwards). Then, use `file://C:\Users\USERNAME\Desktop\Project\Output\VersionInfo.info` as the *versionURL* while testing the patch via the console app.
+After creating a patch, you can quickly test it via the console app or Unity plugin without having to upload the files to a server first: 
+
+- simply assign the *PatchFiles* (or *Output*) directory to *VersionInfo.info*'s *BaseDownloadURL*: `<BaseDownloadURL>file://C:\Users\USERNAME\Desktop\Project\Output\</BaseDownloadURL>` (notice how the path ends with a path separator char)(don't forget to revert its value afterwards)
+- use `file://C:\Users\USERNAME\Desktop\Project\Output\VersionInfo.info` as the *versionURL* while testing the patch
+  - **console app:** `Patcher apply -root="C:\Users\USERNAME\Desktop\PatchTest" -versionURL="file://C:\Users\USERNAME\Desktop\Project\Output\VersionInfo.info"`
+  - **Unity plugin:** open the *PatcherControlPanelDemo* scene, enter Play mode, fill the required fields and hit *PATCH!* ![unity-testing-patches](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/testing-patches.png)
