@@ -98,7 +98,7 @@ Be aware that any expensive operations performed in these callbacks will block t
 
 Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and switch to the **CREATE** tab:
 
-![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-legacy-create.png)
+![unity-create-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/.github/Images/editor-window-legacy-create.png)
 
 These parameters correspond to the *root*, *prevRoot*, *prevPatchRoot*, *out*, *name* and *version* arguments mentioned in the [console app section](#via-the-console-app). Instead of providing the [ignored paths](Ignoring-Paths-in-Patches) via a text file, you should enter them directly to the *Ignored paths* field. By default, `*output_log.txt` is ignored, which is the log file that Unity automatically generates.
 
