@@ -27,4 +27,4 @@ After creating a patch, you can quickly test it via the console app or Unity plu
 - simply assign the *PatchFiles* (or *Output*) directory to *VersionInfo.info*'s *BaseDownloadURL*: `<BaseDownloadURL>file://C:\Users\USERNAME\Desktop\Project\Output\</BaseDownloadURL>` (notice how the path ends with a path separator char)(don't forget to revert its value afterwards)
 - use `file://C:\Users\USERNAME\Desktop\Project\Output\VersionInfo.info` as the *versionURL* while testing the patch
   - **console app:** `Patcher apply -root="C:\Users\USERNAME\Desktop\PatchTest" -versionURL="file://C:\Users\USERNAME\Desktop\Project\Output\VersionInfo.info"`
-  - **Unity plugin:** open the *PatcherControlPanelDemo* scene, enter Play mode, fill the required fields and hit *PATCH!* ![unity-testing-patches](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/testing-patches.png)
+  - **Unity plugin:** open the *PatcherControlPanelDemo* scene, enter Play mode, fill the required fields and hit *PATCH!* ![unity-testing-patches](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/.github/Images/testing-patches.png)
