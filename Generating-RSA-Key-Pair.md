@@ -29,7 +29,7 @@ Use the `Patcher generate_rsa_key_pair` command:
 
 Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and switch to the **SECURITY** tab:
 
-![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-legacy-security.png)
+![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/.github/Images/editor-window-legacy-security.png)
 
 Then, simply click the **Create RSA Key Pair** button and select a folder in which the RSA key pair will be generated.
 </p></details>
