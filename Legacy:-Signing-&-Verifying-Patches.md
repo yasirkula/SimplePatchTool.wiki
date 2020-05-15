@@ -31,7 +31,7 @@ To sign the `VersionInfo.info` file or a `{version1}__{version2}.info` file (i.e
 
 Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and switch to the **SECURITY** tab:
 
-![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-legacy-security.png)
+![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/.github/Images/editor-window-legacy-security.png)
 
 Fill in the *XML file* and *Private RSA Key* parameters (they correspond to the *xml* and *key* arguments mentioned in the [console app section](#via-the-console-app)) and click the **Sign XML** button.
 </p></details>
@@ -73,7 +73,7 @@ To test whether or not an xml file is signed successfully, use the `Patcher veri
 
 Open **Window-Simple Patch Tool** window, click the **Open Legacy Window** button and switch to the **SECURITY** tab:
 
-![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/Images/editor-window-legacy-security.png)
+![unity-security-tab](https://raw.githubusercontent.com/yasirkula/UnitySimplePatchTool/master/.github/Images/editor-window-legacy-security.png)
 
 Fill in the *XML file* and *Public RSA Key* parameters (they correspond to the *xml* and *key* arguments mentioned in the [console app section](#via-the-console-app-1)) and click the **Verify XML** button.
 </p></details>
